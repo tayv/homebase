@@ -1,0 +1,28 @@
+---
+const images = Array.from({ length: 18 }, (_, index) => ({
+  src: `/carousel/carousel-${String(index + 1).padStart(2, "0")}.jpg`,
+  alt: `Portfolio artwork ${index + 1}`,
+}))
+---
+
+<section class="w-full pb-4 md:pb-8" aria-labelledby="midjourney-heading">
+  <h2
+    id="midjourney-heading"
+    class="mb-2 text-xs font-semibold tracking-widest text-gray-100 uppercase md:text-sm"
+  >
+    Midjourney
+  </h2>
+  <div class="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
+    {
+      images.map(({ src, alt }) => (
+        <img
+          class="aspect-[4/3] w-full min-w-0 object-cover grayscale transition-[filter] duration-300 ease-out hover:grayscale-0 motion-reduce:transition-none"
+          src={src}
+          alt={alt}
+          loading="lazy"
+          decoding="async"
+        />
+      ))
+    }
+  </div>
+</section>
