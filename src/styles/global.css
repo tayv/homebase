@@ -1,6 +1,22 @@
 @config "../../tailwind.config.js";
 @import "tailwindcss";
 
+.portfolio-name {
+  font-family: divenire, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.15;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+@media (min-width: 40rem) {
+  .portfolio-name {
+    font-size: 1.25rem;
+  }
+}
+
 ::selection {
   color: #000;
   background: #fff;

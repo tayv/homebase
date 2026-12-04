@@ -27,76 +27,92 @@ import "../styles/global.css"
       <div
         class="mx-auto flex w-full max-w-3xl flex-col gap-10 py-12 font-mono text-sm font-light md:gap-14 md:pt-20 md:pb-16 md:text-base"
       >
-        <section aria-labelledby="currently-heading">
-          <h2 id="currently-heading" class="mb-4 text-xs font-semibold tracking-widest text-gray-100 uppercase md:text-sm">Currently</h2>
-          <ul class="experience-list grid gap-2.5 text-xs leading-relaxed font-thin text-pretty text-gray-200 md:text-sm">
-            <li>
-              <span aria-hidden="true">–</span>
-              <span>
-                Founding product designer at Gero Labs building <a
-                  class="text-blue-400 underline"
-                  href="https://arceus.legal/">arceus.legal</a
-                >, an AI-native law firm
-              </span>
-            </li>
-          </ul>
-        </section>
-        <section aria-labelledby="work-heading">
-          <h2 id="work-heading" class="mb-4 text-xs font-semibold tracking-widest text-gray-100 uppercase md:text-sm">Work Examples</h2>
-          <div class="overflow-x-auto pb-1">
-            <WorkExamples />
-          </div>
-        </section>
-        <section aria-labelledby="previous-heading">
-          <h2 id="previous-heading" class="mb-4 text-xs font-semibold tracking-widest text-gray-100 uppercase md:text-sm">Previous</h2>
-          <ul class="experience-list grid gap-2.5 text-xs leading-relaxed font-thin text-pretty text-gray-200 md:text-sm">
-            <li>
-              <span aria-hidden="true">–</span>
-              <span>
-                <a class="text-blue-400 underline" href="https://about.gitlab.com/gitlab-duo/"
-                  >GitLab Duo</a
-                > [generative AI + agent platform] with the <a
-                  class="text-blue-400 underline"
-                  href="https://about.gitlab.com/direction/ai-powered/">AI-Powered team</a
-                > at GitLab
-              </span>
-            </li>
-            <li>
-              <span aria-hidden="true">–</span>
-              <span>
-                Cloud Development Environments and browser-based IDEs [GitLab <a
-                  class="text-blue-400 underline"
-                  href="https://about.gitlab.com/direction/create/remote_development/workspaces/"
-                  >Workspaces</a
-                > and <a
-                  class="text-blue-400 underline"
-                  href="https://about.gitlab.com/direction/create/remote_development/web_ide/"
-                  >Web IDE</a
-                >]
-              </span>
-            </li>
-            <li>
-              <span aria-hidden="true">–</span>
-              <span>Enterprise security scanning tools [Synopsys R&D]</span>
-            </li>
-            <li>
-              <span aria-hidden="true">–</span>
-              <span>Automated legal contracts [LegalTech SaaS]</span>
-            </li>
-          </ul>
-        </section>
-        <MidjourneyGallery />
-        <nav
-          aria-label="Social profiles"
-          class="flex flex-wrap justify-center gap-x-4 gap-y-2 text-xs tracking-widest uppercase"
-        >
-          <a href="https://linkedin.com/in/taylorvanderhelm">LinkedIn</a>
-          <a href="https://x.com/vantaylor_">X (Twitter)</a>
-          <a href="https://github.com/tayv">GitHub</a>
-        </nav>
+        <header class="portfolio-header flex flex-col gap-3 text-center">
+          <h1 class="portfolio-name">Taylor Vanderhelm</h1>
+          <nav
+            aria-label="Social profiles"
+            class="flex flex-wrap justify-center gap-x-3 gap-y-2 text-xs tracking-wider uppercase sm:gap-x-4 sm:tracking-widest"
+          >
+            <a href="https://linkedin.com/in/taylorvanderhelm">LinkedIn</a>
+            <a href="https://x.com/vantaylor_">X (Twitter)</a>
+            <a href="https://github.com/tayv">GitHub</a>
+          </nav>
+        </header>
+        <div class="portfolio-content flex flex-col gap-10 md:gap-14">
+          <section aria-labelledby="currently-heading">
+            <h2 id="currently-heading" class="mb-4 text-xs font-semibold tracking-widest text-gray-100 uppercase md:text-sm">Currently</h2>
+            <ul class="experience-list grid gap-2.5 text-xs leading-relaxed font-thin text-pretty text-gray-200 md:text-sm">
+              <li>
+                <span aria-hidden="true">–</span>
+                <span>
+                  Founding product designer at Gero Labs building <a
+                    class="text-blue-400 underline"
+                    href="https://arceus.legal/">arceus.legal</a
+                  >, an AI-native law firm
+                </span>
+              </li>
+            </ul>
+          </section>
+          <section aria-labelledby="previous-heading">
+            <h2 id="previous-heading" class="mb-4 text-xs font-semibold tracking-widest text-gray-100 uppercase md:text-sm">Previous</h2>
+            <ul class="experience-list grid gap-2.5 text-xs leading-relaxed font-thin text-pretty text-gray-200 md:text-sm">
+              <li>
+                <span aria-hidden="true">–</span>
+                <span>
+                  <a class="text-blue-400 underline" href="https://about.gitlab.com/gitlab-duo/"
+                    >GitLab Duo</a
+                  > [generative AI + agent platform] with the <a
+                    class="text-blue-400 underline"
+                    href="https://about.gitlab.com/direction/ai-powered/">AI-Powered team</a
+                  > at GitLab
+                </span>
+              </li>
+              <li>
+                <span aria-hidden="true">–</span>
+                <span>
+                  Cloud Development Environments and browser-based IDEs [GitLab <a
+                    class="text-blue-400 underline"
+                    href="https://about.gitlab.com/direction/create/remote_development/workspaces/"
+                    >Workspaces</a
+                  > and <a
+                    class="text-blue-400 underline"
+                    href="https://about.gitlab.com/direction/create/remote_development/web_ide/"
+                    >Web IDE</a
+                  >]
+                </span>
+              </li>
+              <li>
+                <span aria-hidden="true">–</span>
+                <span>Enterprise security scanning tools [Synopsys R&D]</span>
+              </li>
+              <li>
+                <span aria-hidden="true">–</span>
+                <span>Automated legal contracts [LegalTech SaaS]</span>
+              </li>
+            </ul>
+          </section>
+          <section aria-labelledby="work-heading">
+            <h2 id="work-heading" class="mb-4 text-xs font-semibold tracking-widest text-gray-100 uppercase md:text-sm">Work Examples</h2>
+            <div class="overflow-x-auto pb-1">
+              <WorkExamples />
+            </div>
+          </section>
+          <MidjourneyGallery />
+        </div>
       </div>
 
       <style>
+        .portfolio-header .portfolio-name {
+          letter-spacing: 0.19em;
+          line-height: 1.25;
+        }
+
+        @media (min-width: 40rem) {
+          .portfolio-header .portfolio-name {
+            letter-spacing: 0.12em;
+          }
+        }
+
         .experience-list {
           width: 100%;
           margin: 0;

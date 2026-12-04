@@ -1,6 +1,8 @@
 <portfolio-intro aria-labelledby="intro-title">
   <div class="intro-copy">
-    <h1 id="intro-title">Taylor Vanderhelm</h1>
+    <h1 id="intro-title" class="portfolio-name">
+      Taylor Vanderhelm
+    </h1>
     <div class="intro-definitions">
       <p>
         <em>DESIGNER noun(1)</em> &nbsp;◦&nbsp; A PERSON WHO DEVISES OR EXECUTES
@@ -8,18 +10,27 @@
         FOR WORKS OF ART OR MACHINES.
       </p>
       <p>
-        <em>DESIGNER noun(2)</em> &nbsp;◦&nbsp; A SCHEMER, INTRIGUER, OR PLOTTER.
+        <em>DESIGNER noun(2)</em> &nbsp;◦&nbsp; A SCHEMER, INTRIGUER, OR
+        PLOTTER.
       </p>
     </div>
-    <button type="button" aria-label="Enter portfolio">[ ENTER ]</button>
   </div>
+  <button
+    type="button"
+    class="sr-only focus:not-sr-only focus:absolute focus:bottom-6 focus:px-3 focus:py-2"
+  >
+    Skip intro
+  </button>
 </portfolio-intro>
 
 <script>
-  function typeDefinitions(definitions: HTMLElement, enterButton: HTMLElement) {
+  function typeDefinitions(definitions: HTMLElement) {
     const startDelay = 850
     const characterInterval = 9
-    const textNodes = document.createTreeWalker(definitions, NodeFilter.SHOW_TEXT)
+    const textNodes = document.createTreeWalker(
+      definitions,
+      NodeFilter.SHOW_TEXT
+    )
     const characters: { node: Node; offset: number }[] = []
 
     while (textNodes.nextNode()) {
@@ -35,8 +46,6 @@
     CSS.highlights.set("portfolio-intro-untyped", untypedHighlight)
 
     const startsAt = performance.now() + startDelay
-    const typingDuration = characters.length * characterInterval
-    enterButton.style.setProperty("--enter-delay", `${startDelay + typingDuration + 160}ms`)
     let frame: number
 
     const stopTyping = () => {
@@ -62,20 +71,95 @@
     return stopTyping
   }
 
+  function animateHandoff(intro: HTMLElement, portfolio: HTMLElement) {
+    const introName = intro.querySelector(".portfolio-name")
+    const definitions = intro.querySelector(".intro-definitions")
+    const name = portfolio.querySelector(".portfolio-name")
+    const links = portfolio.querySelector(".portfolio-header nav")
+    const content = portfolio.querySelector(".portfolio-content")
+    if (!introName || !definitions || !name || !links || !content) return []
+
+    // Move the portfolio heading from the intro heading's rendered position.
+    const start = introName.getBoundingClientRect()
+    const end = name.getBoundingClientRect()
+    const descriptionBox = definitions.getBoundingClientRect()
+    const linksBox = links.getBoundingClientRect()
+    const titleX = start.left + start.width / 2 - (end.left + end.width / 2)
+    const titleY = start.top + start.height / 2 - (end.top + end.height / 2)
+    const descriptionY =
+      linksBox.top +
+      linksBox.height / 2 -
+      (descriptionBox.top + descriptionBox.height / 2)
+    const introStyle = getComputedStyle(introName)
+    const titleOpacity = introStyle.opacity
+    const introTracking = introStyle.letterSpacing
+    const titleTracking = getComputedStyle(name).letterSpacing
+    const descriptionOpacity = getComputedStyle(definitions).opacity
+    const easing = "cubic-bezier(0.22, 1, 0.36, 1)"
+
+    intro.dataset.leaving = ""
+
+    return [
+      name.animate(
+        [
+          {
+            transform: `translate(${titleX}px, ${titleY}px)`,
+            letterSpacing: introTracking,
+            opacity: titleOpacity,
+          },
+          { transform: "none", letterSpacing: titleTracking, opacity: 1 },
+        ],
+        { duration: 760, easing, fill: "both" }
+      ),
+      definitions.animate(
+        [
+          { transform: "none", opacity: descriptionOpacity },
+          {
+            transform: `translateY(${descriptionY}px) scale(0.75, 0.55)`,
+            opacity: 0,
+          },
+        ],
+        { duration: 620, easing: "cubic-bezier(0.4, 0, 0.25, 1)", fill: "both" }
+      ),
+      links.animate(
+        [
+          { transform: "translateY(5px)", opacity: 0 },
+          { transform: "none", opacity: 1 },
+        ],
+        { delay: 300, duration: 460, easing, fill: "both" }
+      ),
+      content.animate([{ opacity: 0 }, { opacity: 1 }], {
+        delay: 430,
+        duration: 330,
+        easing: "ease-out",
+        fill: "both",
+      }),
+    ]
+  }
+
   class PortfolioIntro extends HTMLElement {
     #timer?: number
     #stopTyping?: () => void
+    #handoff: Animation[] = []
 
     connectedCallback() {
-      const portfolio = this.nextElementSibling
-      const enterButton = this.querySelector("button")
+      const portfolio =
+        this.parentElement?.querySelector<HTMLElement>("#portfolio")
+      const skipButton = this.querySelector("button")
       const definitions = this.querySelector<HTMLElement>(".intro-definitions")
-      if (!(portfolio instanceof HTMLElement) || !enterButton || this.hidden) return
+      if (!portfolio || !skipButton || this.hidden) return
 
-      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      if (definitions && !reducedMotion && typeof Highlight !== "undefined" && CSS.highlights) {
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches
+      if (
+        definitions &&
+        !reducedMotion &&
+        typeof Highlight !== "undefined" &&
+        CSS.highlights
+      ) {
         this.dataset.typing = ""
-        this.#stopTyping = typeDefinitions(definitions, enterButton)
+        this.#stopTyping = typeDefinitions(definitions)
       }
 
       this.dataset.active = ""
@@ -86,17 +170,18 @@
         this.onclick = null
 
         if (!reducedMotion) {
-          await this.animate([{ opacity: 1 }, { opacity: 0 }], {
-            duration: 450,
-            easing: "ease-in-out",
-            fill: "forwards",
-          }).finished
+          this.#handoff = animateHandoff(this, portfolio)
+          await Promise.allSettled(
+            this.#handoff.map((animation) => animation.finished)
+          )
         }
 
-        const moveFocus = document.activeElement === enterButton
+        const moveFocus = document.activeElement === skipButton
         this.hidden = true
         delete this.dataset.active
+        delete this.dataset.leaving
         this.#stopTyping?.()
+        this.#stopHandoff()
         portfolio.inert = false
         if (moveFocus) portfolio.focus({ preventScroll: true })
       }
@@ -108,7 +193,13 @@
     disconnectedCallback() {
       window.clearTimeout(this.#timer)
       this.#stopTyping?.()
+      this.#stopHandoff()
       this.onclick = null
+    }
+
+    #stopHandoff() {
+      for (const animation of this.#handoff) animation.cancel()
+      this.#handoff = []
     }
   }
 
@@ -143,6 +234,14 @@
     cursor: pointer;
   }
 
+  portfolio-intro[data-leaving] {
+    background: transparent;
+  }
+
+  [data-leaving] h1 {
+    visibility: hidden;
+  }
+
   .intro-copy {
     width: 100%;
     max-width: 24rem;
@@ -151,10 +250,6 @@
 
   h1 {
     margin: 0 0 0.75em;
-    font-size: 1rem;
-    font-weight: 700;
-    line-height: 1.15;
-    text-transform: uppercase;
   }
 
   .intro-definitions {
@@ -171,24 +266,8 @@
     color: transparent;
   }
 
-  @media (min-width: 40rem) {
-    h1 {
-      font-size: 1.25rem;
-    }
-  }
-
-  button {
+  portfolio-intro:not([data-active]) button {
     display: none;
-  }
-
-  [data-active] button {
-    display: inline-block;
-    margin-top: clamp(1rem, 2.5vw, 1.5rem);
-    padding: 0.5rem 0.75rem;
-    font-family: divenire-mono, monospace;
-    font-size: 0.875rem;
-    letter-spacing: 0.16em;
-    cursor: pointer;
   }
 
   button:focus-visible {
@@ -203,14 +282,6 @@
 
     [data-active]:not([data-typing]) .intro-definitions {
       animation: intro-copy-in 750ms 900ms ease-out both;
-    }
-
-    [data-active] button {
-      animation: intro-copy-in 500ms var(--enter-delay, 1800ms) ease-out both;
-    }
-
-    [data-active] button:focus-visible {
-      animation: none;
     }
   }
 
