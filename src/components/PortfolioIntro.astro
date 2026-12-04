@@ -1,0 +1,223 @@
+<portfolio-intro aria-labelledby="intro-title">
+  <div class="intro-copy">
+    <h1 id="intro-title">Taylor Vanderhelm</h1>
+    <div class="intro-definitions">
+      <p>
+        <em>DESIGNER noun(1)</em> &nbsp;◦&nbsp; A PERSON WHO DEVISES OR EXECUTES
+        DESIGNS, ESPECIALLY ONE WHO CREATES FORMS, STRUCTURES, AND PATTERNS, AS
+        FOR WORKS OF ART OR MACHINES.
+      </p>
+      <p>
+        <em>DESIGNER noun(2)</em> &nbsp;◦&nbsp; A SCHEMER, INTRIGUER, OR PLOTTER.
+      </p>
+    </div>
+    <button type="button" aria-label="Enter portfolio">[ ENTER ]</button>
+  </div>
+</portfolio-intro>
+
+<script>
+  function typeDefinitions(definitions: HTMLElement, enterButton: HTMLElement) {
+    const startDelay = 850
+    const characterInterval = 9
+    const textNodes = document.createTreeWalker(definitions, NodeFilter.SHOW_TEXT)
+    const characters: { node: Node; offset: number }[] = []
+
+    while (textNodes.nextNode()) {
+      const node = textNodes.currentNode
+      for (const match of (node.textContent ?? "").matchAll(/\S/gu)) {
+        characters.push({ node, offset: match.index + match[0].length })
+      }
+    }
+
+    const untyped = document.createRange()
+    untyped.selectNodeContents(definitions)
+    const untypedHighlight = new Highlight(untyped)
+    CSS.highlights.set("portfolio-intro-untyped", untypedHighlight)
+
+    const startsAt = performance.now() + startDelay
+    const typingDuration = characters.length * characterInterval
+    enterButton.style.setProperty("--enter-delay", `${startDelay + typingDuration + 160}ms`)
+    let frame: number
+
+    const stopTyping = () => {
+      cancelAnimationFrame(frame)
+      if (CSS.highlights.get("portfolio-intro-untyped") === untypedHighlight) {
+        CSS.highlights.delete("portfolio-intro-untyped")
+      }
+    }
+
+    const type = (now: number) => {
+      const count = Math.floor((now - startsAt) / characterInterval)
+      if (count >= characters.length) {
+        stopTyping()
+        return
+      }
+
+      const lastTyped = characters[count - 1]
+      if (lastTyped) untyped.setStart(lastTyped.node, lastTyped.offset)
+      frame = requestAnimationFrame(type)
+    }
+
+    frame = requestAnimationFrame(type)
+    return stopTyping
+  }
+
+  class PortfolioIntro extends HTMLElement {
+    #timer?: number
+    #stopTyping?: () => void
+
+    connectedCallback() {
+      const portfolio = this.nextElementSibling
+      const enterButton = this.querySelector("button")
+      const definitions = this.querySelector<HTMLElement>(".intro-definitions")
+      if (!(portfolio instanceof HTMLElement) || !enterButton || this.hidden) return
+
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      if (definitions && !reducedMotion && typeof Highlight !== "undefined" && CSS.highlights) {
+        this.dataset.typing = ""
+        this.#stopTyping = typeDefinitions(definitions, enterButton)
+      }
+
+      this.dataset.active = ""
+      portfolio.inert = true
+
+      const reveal = async () => {
+        window.clearTimeout(this.#timer)
+        this.onclick = null
+
+        if (!reducedMotion) {
+          await this.animate([{ opacity: 1 }, { opacity: 0 }], {
+            duration: 450,
+            easing: "ease-in-out",
+            fill: "forwards",
+          }).finished
+        }
+
+        const moveFocus = document.activeElement === enterButton
+        this.hidden = true
+        delete this.dataset.active
+        this.#stopTyping?.()
+        portfolio.inert = false
+        if (moveFocus) portfolio.focus({ preventScroll: true })
+      }
+
+      this.onclick = reveal
+      this.#timer = window.setTimeout(reveal, 6000)
+    }
+
+    disconnectedCallback() {
+      window.clearTimeout(this.#timer)
+      this.#stopTyping?.()
+      this.onclick = null
+    }
+  }
+
+  customElements.define("portfolio-intro", PortfolioIntro)
+</script>
+
+<style>
+  :global(body:has(> portfolio-intro[data-active])) {
+    overflow: hidden;
+  }
+
+  portfolio-intro {
+    display: grid;
+    min-height: 100dvh;
+    place-items: center;
+    padding: 1.5rem;
+    background: #000;
+    color: #fff;
+    text-align: center;
+    font-family: divenire, sans-serif;
+  }
+
+  portfolio-intro[hidden] {
+    display: none;
+  }
+
+  portfolio-intro[data-active] {
+    position: fixed;
+    z-index: 50;
+    inset: 0;
+    overflow: auto;
+    cursor: pointer;
+  }
+
+  .intro-copy {
+    width: 100%;
+    max-width: 24rem;
+    letter-spacing: 0.1em;
+  }
+
+  h1 {
+    margin: 0 0 0.75em;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.15;
+    text-transform: uppercase;
+  }
+
+  .intro-definitions {
+    display: grid;
+    gap: 0.5rem;
+    padding-inline: 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 300;
+    line-height: 1.25rem;
+    text-wrap: pretty;
+  }
+
+  :global(::highlight(portfolio-intro-untyped)) {
+    color: transparent;
+  }
+
+  @media (min-width: 40rem) {
+    h1 {
+      font-size: 1.25rem;
+    }
+  }
+
+  button {
+    display: none;
+  }
+
+  [data-active] button {
+    display: inline-block;
+    margin-top: clamp(1rem, 2.5vw, 1.5rem);
+    padding: 0.5rem 0.75rem;
+    font-family: divenire-mono, monospace;
+    font-size: 0.875rem;
+    letter-spacing: 0.16em;
+    cursor: pointer;
+  }
+
+  button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-active] h1 {
+      animation: intro-copy-in 650ms 120ms ease-out both;
+    }
+
+    [data-active]:not([data-typing]) .intro-definitions {
+      animation: intro-copy-in 750ms 900ms ease-out both;
+    }
+
+    [data-active] button {
+      animation: intro-copy-in 500ms var(--enter-delay, 1800ms) ease-out both;
+    }
+
+    [data-active] button:focus-visible {
+      animation: none;
+    }
+  }
+
+  @keyframes intro-copy-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.25rem);
+    }
+  }
+</style>

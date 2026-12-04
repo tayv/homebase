@@ -5,14 +5,14 @@ const images = Array.from({ length: 18 }, (_, index) => ({
 }))
 ---
 
-<section class="w-full pb-4 md:pb-8" aria-labelledby="midjourney-heading">
+<section aria-labelledby="midjourney-heading">
   <h2
     id="midjourney-heading"
-    class="mb-2 text-xs font-semibold tracking-widest text-gray-100 uppercase md:text-sm"
+    class="mb-4 text-xs font-semibold tracking-widest text-gray-100 uppercase md:text-sm"
   >
     Midjourney
   </h2>
-  <div class="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
+  <div class="grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-6 md:grid-cols-4">
     {
       images.map(({ src, alt }) => (
         <img
