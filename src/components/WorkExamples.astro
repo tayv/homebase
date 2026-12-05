@@ -19,12 +19,12 @@ const workExamples = [
     title: "AI Catalog for GitLab Duo Agent Platform",
     company: "GitLab",
     caption: [
-      "Lead designer for the GitLab Duo Agent Platform catalog. The catalog enabled teams to build and share custom agents and workflows.",
+      "Lead designer for the GitLab Duo Agent Platform catalog. The catalog serves as an organization's SSOT so teams can build, share, and govern verifiable agents and workflows.",
     ],
-    image: "/DuoAgentPlatform_BetaLaunch.png",
-    imageAlt: "GitLab Duo Agent Platform public beta announcement",
-    imageWidth: 3434,
-    imageHeight: 1778,
+    video: "/GitLabAICatalog.mp4",
+    videoCaptions: "/GitLabAICatalog.en.vtt",
+    videoPoster: "/GitLabAICatalog.png",
+    videoLabel: "GitLab Duo Agent Platform AI Catalog demonstration",
     links: [
       {
         label: "Read the announcement",
@@ -133,7 +133,11 @@ const workExamples = [
                     loop
                     playsinline
                     controls
-                  />
+                  >
+                    {example.videoCaptions && (
+                      <track kind="captions" src={example.videoCaptions} srclang="en" label="English" default />
+                    )}
+                  </video>
                 ) : example.image ? (
                   <img
                     class="work-table__media"
@@ -335,11 +339,13 @@ const workExamples = [
     transition: opacity 180ms ease;
   }
 
-  .work-table:has(.work-table__trigger:is(:hover, :focus-visible))
-    .work-table__item:not(
-      :has(.work-table__trigger:is(:hover, :focus-visible))
-    ) {
-    opacity: 0.3;
+  @media (hover: hover) and (pointer: fine) {
+    .work-table:has(.work-table__trigger:is(:hover, :focus-visible))
+      .work-table__item:not(
+        :has(.work-table__trigger:is(:hover, :focus-visible))
+      ) {
+      opacity: 0.3;
+    }
   }
 
   .work-table__trigger {
@@ -536,6 +542,45 @@ const workExamples = [
       --year-column: 2.75rem;
       --company-column: 5.5rem;
       min-width: 0;
+    }
+
+    .work-table__header {
+      display: none;
+    }
+
+    .work-table__trigger {
+      grid-template-columns: auto minmax(0, 1fr) 1rem;
+      grid-template-areas: "title title icon" "year company icon";
+      min-height: 44px;
+      gap: 0.125rem 0.75rem;
+    }
+
+    .work-table__title {
+      grid-area: title;
+    }
+
+    .work-table__year,
+    .work-table__company {
+      color: rgb(156 163 175);
+      font-size: 0.75rem;
+    }
+
+    .work-table__year {
+      grid-area: year;
+    }
+
+    .work-table__company {
+      grid-area: company;
+    }
+
+    .work-table__icon {
+      grid-area: icon;
+    }
+
+    .work-table__links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
     }
 
     .work-table__panel {

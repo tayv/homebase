@@ -79,58 +79,40 @@
     const content = portfolio.querySelector(".portfolio-content")
     if (!introName || !definitions || !name || !links || !content) return []
 
-    // Move the portfolio heading from the intro heading's rendered position.
     const start = introName.getBoundingClientRect()
     const end = name.getBoundingClientRect()
-    const descriptionBox = definitions.getBoundingClientRect()
-    const linksBox = links.getBoundingClientRect()
-    const titleX = start.left + start.width / 2 - (end.left + end.width / 2)
-    const titleY = start.top + start.height / 2 - (end.top + end.height / 2)
-    const descriptionY =
-      linksBox.top +
-      linksBox.height / 2 -
-      (descriptionBox.top + descriptionBox.height / 2)
-    const introStyle = getComputedStyle(introName)
-    const titleOpacity = introStyle.opacity
-    const introTracking = introStyle.letterSpacing
-    const titleTracking = getComputedStyle(name).letterSpacing
-    const descriptionOpacity = getComputedStyle(definitions).opacity
-    const easing = "cubic-bezier(0.22, 1, 0.36, 1)"
+    const dx = start.left + start.width / 2 - (end.left + end.width / 2)
+    const dy = start.top + start.height / 2 - (end.top + end.height / 2)
+    const duration = Math.min(900, Math.max(560, 460 + Math.abs(dy) * 0.9))
+    const ease = "cubic-bezier(0.32, 0, 0.16, 1)"
+    const titleOpacity = getComputedStyle(introName).opacity
+    const definitionStyle = getComputedStyle(definitions)
+    const definitionStart = {
+      opacity: definitionStyle.opacity,
+      transform: definitionStyle.transform,
+    }
 
     intro.dataset.leaving = ""
 
     return [
       name.animate(
         [
-          {
-            transform: `translate(${titleX}px, ${titleY}px)`,
-            letterSpacing: introTracking,
-            opacity: titleOpacity,
-          },
-          { transform: "none", letterSpacing: titleTracking, opacity: 1 },
-        ],
-        { duration: 760, easing, fill: "both" }
-      ),
-      definitions.animate(
-        [
-          { transform: "none", opacity: descriptionOpacity },
-          {
-            transform: `translateY(${descriptionY}px) scale(0.75, 0.55)`,
-            opacity: 0,
-          },
-        ],
-        { duration: 620, easing: "cubic-bezier(0.4, 0, 0.25, 1)", fill: "both" }
-      ),
-      links.animate(
-        [
-          { transform: "translateY(5px)", opacity: 0 },
+          { transform: `translate(${dx}px, ${dy}px)`, opacity: titleOpacity },
           { transform: "none", opacity: 1 },
         ],
-        { delay: 300, duration: 460, easing, fill: "both" }
+        { duration, easing: ease, fill: "both" }
+      ),
+      definitions.animate(
+        [definitionStart, { transform: "translateY(-6px)", opacity: 0 }],
+        { duration: duration * 0.32, easing: "ease-out", fill: "both" }
+      ),
+      links.animate(
+        [{ transform: "translateY(6px)", opacity: 0 }, { transform: "none", opacity: 1 }],
+        { delay: duration * 0.60, duration: duration * 0.40, easing: "ease-out", fill: "both" }
       ),
       content.animate([{ opacity: 0 }, { opacity: 1 }], {
-        delay: 430,
-        duration: 330,
+        delay: duration * 0.72,
+        duration: duration * 0.44,
         easing: "ease-out",
         fill: "both",
       }),

@@ -27,7 +27,7 @@ import "../styles/global.css"
       <div
         class="mx-auto flex w-full max-w-3xl flex-col gap-10 py-12 font-mono text-sm font-light md:gap-14 md:pt-20 md:pb-16 md:text-base"
       >
-        <header class="portfolio-header flex flex-col gap-3 text-center">
+        <header class="portfolio-header mx-auto flex w-fit max-w-full flex-col gap-3 text-center">
           <h1 class="portfolio-name">Taylor Vanderhelm</h1>
           <nav
             aria-label="Social profiles"
@@ -38,10 +38,10 @@ import "../styles/global.css"
             <a href="https://github.com/tayv">GitHub</a>
           </nav>
         </header>
-        <div class="portfolio-content flex flex-col gap-10 md:gap-14">
+        <div class="portfolio-content flex flex-col gap-8 md:gap-10">
           <section aria-labelledby="currently-heading">
-            <h2 id="currently-heading" class="mb-4 text-xs font-semibold tracking-widest text-gray-100 uppercase md:text-sm">Currently</h2>
-            <ul class="experience-list grid gap-2.5 text-xs leading-relaxed font-thin text-pretty text-gray-200 md:text-sm">
+            <h2 id="currently-heading" class="mb-4 text-sm font-semibold tracking-widest text-gray-100 uppercase">Currently</h2>
+            <ul class="experience-list grid gap-1.5 text-sm leading-relaxed font-thin text-pretty text-gray-200">
               <li>
                 <span aria-hidden="true">–</span>
                 <span>
@@ -54,8 +54,8 @@ import "../styles/global.css"
             </ul>
           </section>
           <section aria-labelledby="previous-heading">
-            <h2 id="previous-heading" class="mb-4 text-xs font-semibold tracking-widest text-gray-100 uppercase md:text-sm">Previous</h2>
-            <ul class="experience-list grid gap-2.5 text-xs leading-relaxed font-thin text-pretty text-gray-200 md:text-sm">
+            <h2 id="previous-heading" class="mb-4 text-sm font-semibold tracking-widest text-gray-100 uppercase">Previous</h2>
+            <ul class="experience-list grid gap-1.5 text-sm leading-relaxed font-thin text-pretty text-gray-200">
               <li>
                 <span aria-hidden="true">–</span>
                 <span>
@@ -92,7 +92,7 @@ import "../styles/global.css"
             </ul>
           </section>
           <section aria-labelledby="work-heading">
-            <h2 id="work-heading" class="mb-4 text-xs font-semibold tracking-widest text-gray-100 uppercase md:text-sm">Work Examples</h2>
+            <h2 id="work-heading" class="mb-4 text-sm font-semibold tracking-widest text-gray-100 uppercase">Work Examples</h2>
             <div class="overflow-x-auto pb-1">
               <WorkExamples />
             </div>
@@ -102,14 +102,11 @@ import "../styles/global.css"
       </div>
 
       <style>
-        .portfolio-header .portfolio-name {
-          letter-spacing: 0.19em;
-          line-height: 1.25;
-        }
-
-        @media (min-width: 40rem) {
-          .portfolio-header .portfolio-name {
-            letter-spacing: 0.12em;
+        @media (max-width: 47.99rem) {
+          .portfolio-header nav a {
+            display: inline-flex;
+            align-items: flex-start;
+            min-height: 44px;
           }
         }
 
@@ -117,7 +114,6 @@ import "../styles/global.css"
           width: 100%;
           margin: 0;
           padding: 0;
-          padding-inline-start: 1rem;
           list-style: none;
         }
 
