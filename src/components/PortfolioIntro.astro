@@ -121,6 +121,7 @@
 
   class PortfolioIntro extends HTMLElement {
     #timer?: number
+    #input?: AbortController
     #stopTyping?: () => void
     #handoff: Animation[] = []
 
@@ -146,37 +147,51 @@
 
       this.dataset.active = ""
       portfolio.inert = true
+      const input = new AbortController()
+      this.#input = input
+      const { signal } = input
 
       const reveal = async () => {
+        if (this.#timer === undefined) return
         window.clearTimeout(this.#timer)
-        this.onclick = null
+        this.#timer = undefined
+        window.scrollTo({ top: 0, behavior: "instant" })
 
         if (!reducedMotion) {
           this.#handoff = animateHandoff(this, portfolio)
           await Promise.allSettled(
             this.#handoff.map((animation) => animation.finished)
           )
+          if (signal.aborted) return
         }
 
         const moveFocus = document.activeElement === skipButton
+        window.scrollTo({ top: 0, behavior: "instant" })
         this.hidden = true
         delete this.dataset.active
         delete this.dataset.leaving
+        input.abort()
         this.#stopTyping?.()
         this.#stopHandoff()
         portfolio.inert = false
         if (moveFocus) portfolio.focus({ preventScroll: true })
       }
 
-      this.onclick = reveal
+      this.addEventListener("click", reveal, { signal })
+      window.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter" || event.isComposing) return
+        event.preventDefault()
+        if (!event.repeat) void reveal()
+      }, { signal })
       this.#timer = window.setTimeout(reveal, 6000)
     }
 
     disconnectedCallback() {
       window.clearTimeout(this.#timer)
+      this.#timer = undefined
+      this.#input?.abort()
       this.#stopTyping?.()
       this.#stopHandoff()
-      this.onclick = null
     }
 
     #stopHandoff() {
@@ -189,8 +204,9 @@
 </script>
 
 <style>
-  :global(body:has(> portfolio-intro[data-active])) {
+  :global(html:has(> body > portfolio-intro[data-active])) {
     overflow: hidden;
+    overflow-anchor: none;
   }
 
   portfolio-intro {

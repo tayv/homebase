@@ -8,10 +8,29 @@ const imageOrder = [
   11, 14, 13, 16,   // Soft-focus landscapes
 ]
 
-const images = imageOrder.map((id) => ({
-  src: `/carousel/carousel-${String(id).padStart(2, "0")}.jpg`,
-  alt: `Portfolio artwork ${id}`,
-}))
+const newArtwork = [
+  { file: "fish-barrel", alt: "Fish spilling from a barrel onto a dock" },
+  { file: "koi", alt: "Koi gathering to feed at the water’s surface" },
+  { file: "prismatic-tree", alt: "Small tree caught in a streak of prismatic light" },
+  { file: "explosive-propulsion", alt: "Abstract burst of forward motion" },
+  { file: "sparkles", alt: "Glints of light in darkness" },
+  { file: "inlet-bay", alt: "Coastal inlet seen through motion blur" },
+  { file: "gold-dragon", alt: "Gold dragon line art on a black background" },
+  { file: "paper-dragon", alt: "White folded-paper dragon against a black background" },
+  { file: "metallic-dragon", alt: "Angular metallic dragon in profile" },
+  { file: "marble-dragon", alt: "White marble dragon with dark veining against a black background" },
+  { file: "lands-end", alt: "Windswept trees above the coast at Lands End" },
+  { file: "waterfall", alt: "Waterfall in a grainy, soft-focus landscape" },
+  { file: "floral-garden", alt: "Flower garden in shallow focus" },
+]
+
+const images = [
+  ...imageOrder.map((id) => ({
+    src: `/carousel/carousel-${String(id).padStart(2, "0")}.jpg`,
+    alt: `Portfolio artwork ${id}`,
+  })),
+  ...newArtwork.map(({ file, alt }) => ({ src: `/carousel/${file}.webp`, alt })),
+]
 ---
 
 <section aria-labelledby="midjourney-heading">
