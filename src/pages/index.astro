@@ -1,5 +1,6 @@
 ---
 import { ClientRouter } from "astro:transitions"
+import CamoBackdrop from "../components/CamoBackdrop.astro"
 import MidjourneyGallery from "../components/MidjourneyGallery.astro"
 import PortfolioIntro from "../components/PortfolioIntro.astro"
 import WorkExamples from "../components/WorkExamples.astro"
@@ -9,6 +10,8 @@ import "../styles/global.css"
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <link rel="icon" href="/favicon.ico?v=black-circle" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="https://use.typekit.net/xze5sjk.css" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
@@ -16,7 +19,8 @@ import "../styles/global.css"
     <title>Taylor Vanderhelm</title>
     <ClientRouter />
   </head>
-  <body class="bg-black font-['divenire-mono','sans-serif'] text-white">
+  <body class="isolate bg-black font-['divenire-mono','sans-serif'] text-white">
+    <CamoBackdrop />
     <PortfolioIntro />
     <main
       id="portfolio"

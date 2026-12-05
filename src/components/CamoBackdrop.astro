@@ -1,0 +1,142 @@
+<camo-backdrop aria-hidden="true"><canvas width="352" height="352" hidden></canvas></camo-backdrop>
+
+<script>
+  const texture = "/camo-halftone.webp"
+  const radius = 176
+  const reach = Math.ceil(radius * Math.SQRT2)
+
+  class CamoBackdrop extends HTMLElement {
+    private motion = matchMedia("(any-hover: hover) and (prefers-reduced-motion: no-preference)")
+    private canvas!: HTMLCanvasElement
+    private ctx: CanvasRenderingContext2D | null = null
+    private pattern: CanvasPattern | null = null
+    private image?: HTMLImageElement
+    private frame = 0
+    private lastFrame = 0
+    private lastMove = -Infinity
+    private x = 0
+    private y = 0
+    private targetX = 0
+    private targetY = 0
+    private angle = 0
+    private targetAngle = 0
+    private strength = 0
+
+    connectedCallback() {
+      this.canvas = this.querySelector("canvas")!
+      window.addEventListener("pointermove", this.move, { passive: true })
+    }
+
+    disconnectedCallback() {
+      window.removeEventListener("pointermove", this.move)
+      cancelAnimationFrame(this.frame)
+      this.frame = 0
+    }
+
+    private move = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse" || !this.motion.matches) return
+      if (!this.image) {
+        this.ctx = this.canvas.getContext("2d", { alpha: false })
+        this.image = new Image()
+        this.image.onload = () => {
+          this.pattern = this.ctx?.createPattern(this.image!, "repeat") ?? null
+          if (this.isConnected && performance.now() - this.lastMove < 150) this.start()
+        }
+        this.image.src = texture
+      }
+
+      const dx = event.clientX - this.targetX
+      const dy = event.clientY - this.targetY
+      if (this.frame && Math.hypot(dx, dy) > 1) this.targetAngle = Math.atan2(dy, dx)
+      this.targetX = event.clientX
+      this.targetY = event.clientY
+      this.lastMove = performance.now()
+      if (!this.frame) {
+        this.x = this.targetX
+        this.y = this.targetY
+        this.start()
+      }
+    }
+
+    private start() {
+      if (!this.pattern || this.frame) return
+      this.lastFrame = performance.now()
+      this.frame = requestAnimationFrame(this.draw)
+    }
+
+    private draw = (now: number) => {
+      const ctx = this.ctx!
+      const pattern = this.pattern!
+      const dt = Math.min(64, now - this.lastFrame)
+      this.lastFrame = now
+      const idle = now - this.lastMove
+      if (idle > 1800 || !this.motion.matches) {
+        this.canvas.hidden = true
+        this.strength = 0
+        this.frame = 0
+        return
+      }
+
+      const follow = 1 - Math.exp(-dt / 85)
+      this.x += (this.targetX - this.x) * follow
+      this.y += (this.targetY - this.y) * follow
+      const turn = this.targetAngle - this.angle
+      this.angle += Math.atan2(Math.sin(turn), Math.cos(turn)) * follow
+      this.strength += (Math.exp(-idle / 400) - this.strength) * follow
+
+      const x = Math.round(this.x)
+      const y = Math.round(this.y)
+      const cos = Math.cos(this.angle)
+      const sin = Math.sin(this.angle)
+      this.canvas.hidden = false
+      this.canvas.style.transform = `translate(${x - radius}px, ${y - radius}px)`
+      ctx.resetTransform()
+      ctx.globalAlpha = 1
+      ctx.fillStyle = "black"
+      ctx.fillRect(0, 0, radius * 2, radius * 2)
+      ctx.translate(radius, radius)
+      ctx.rotate(this.angle)
+      // Anchor the weave to the page as the folds turn with the mouse.
+      pattern.setTransform(new DOMMatrix([cos, -sin, sin, cos, -x * cos - y * sin, x * sin - y * cos]))
+      ctx.fillStyle = pattern
+      for (let u = -reach; u < reach; u += 3) {
+        const phase = u / 31 - now / 190
+        const bend = Math.cos(phase) * this.strength
+        ctx.save()
+        const offsetX = Math.sin(phase) * this.strength * 7
+        const offsetY = bend * 3
+        ctx.translate(offsetX, offsetY)
+        ctx.globalAlpha = 0.36 + bend * 0.30
+        ctx.fillRect(u - offsetX, -reach - offsetY, 3, reach * 2)
+        ctx.restore()
+      }
+      this.frame = requestAnimationFrame(this.draw)
+    }
+  }
+
+  if (!customElements.get("camo-backdrop")) customElements.define("camo-backdrop", CamoBackdrop)
+</script>
+
+<style>
+  camo-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  camo-backdrop::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("/camo-halftone.webp");
+    opacity: 0.36;
+  }
+
+  canvas {
+    position: absolute;
+    inset: 0 auto auto 0;
+    mask-image: radial-gradient(closest-side, black 15%, transparent);
+  }
+</style>

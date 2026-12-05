@@ -1,7 +1,16 @@
 ---
-const images = Array.from({ length: 18 }, (_, index) => ({
-  src: `/carousel/carousel-${String(index + 1).padStart(2, "0")}.jpg`,
-  alt: `Portfolio artwork ${index + 1}`,
+const imageOrder = [
+  1, 2, 3,          // Violet forests
+  4, 5, 6,          // Tree-lined architecture
+  7, 15,            // Flaming heads
+  8, 12, 17, 18,    // Dramatic cloudscapes
+  10, 9,            // Painterly alpine lakes
+  11, 14, 13, 16,   // Soft-focus landscapes
+]
+
+const images = imageOrder.map((id) => ({
+  src: `/carousel/carousel-${String(id).padStart(2, "0")}.jpg`,
+  alt: `Portfolio artwork ${id}`,
 }))
 ---
 
