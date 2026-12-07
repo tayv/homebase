@@ -5,6 +5,8 @@ const workExamples = [
     title: "Arceus",
     company: "Gero Labs",
     caption: ["More details coming soon."],
+    video: "/QuickLook_Arceus_2026.mp4",
+    videoLabel: "Arceus design overview",
     image: "/arceus-cover.webp",
     imageAlt: "Arceus website designs showing the homepage, navigation, and CounselOS",
     imageWidth: 1920,
@@ -16,6 +18,8 @@ const workExamples = [
     title: "Vector",
     company: "Gero Labs",
     caption: ["More details coming soon."],
+    video: "/quicklook_vector_2026.mp4",
+    videoLabel: "Vector design overview",
     image: "/vector-cover.webp",
     imageAlt: "Vector brand designs with a checkerboard sailboat and paper airplane",
     imageWidth: 1920,
@@ -134,9 +138,9 @@ const workExamples = [
                   <video
                     class="work-table__media"
                     src={example.video}
-                    poster={example.videoPoster}
+                    poster={example.image ?? example.videoPoster}
                     aria-label={example.videoLabel}
-                    preload="metadata"
+                    preload={example.image ? "none" : "metadata"}
                     muted
                     loop
                     playsinline
@@ -144,6 +148,16 @@ const workExamples = [
                   >
                     {example.videoCaptions && (
                       <track kind="captions" src={example.videoCaptions} srclang="en" label="English" default />
+                    )}
+                    {example.image && (
+                      <img
+                        class="work-table__media"
+                        src={example.image}
+                        alt={example.imageAlt}
+                        width={example.imageWidth}
+                        height={example.imageHeight}
+                        loading="lazy"
+                      />
                     )}
                   </video>
                 ) : example.image ? (
@@ -254,6 +268,13 @@ const workExamples = [
     }
 
     connectedCallback() {
+      this.querySelectorAll<HTMLImageElement>("video > img").forEach((image) => {
+        const video = image.closest("video")!
+        const showFallback = () => video.replaceWith(image)
+        if (video.error) showFallback()
+        else video.addEventListener("error", showFallback, { once: true })
+      })
+
       const triggers = this.querySelectorAll<HTMLButtonElement>(
         ".work-table__trigger"
       )
