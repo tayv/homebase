@@ -2,22 +2,33 @@
 const workExamples = [
   {
     year: "2026",
-    title: "Arceus",
+    title: "Arceus Legal Brand + Platform + MCP",
     company: "Gero Labs",
-    caption: ["More details coming soon."],
+    caption: [
+      "Created the brand and contribute to platform improvements. Currently building the MCP and marketplace connectors.",
+    ],
+    stackCaption: true,
     video: "/QuickLook_Arceus_2026.mp4",
     videoLabel: "Arceus design overview",
     image: "/arceus-cover.webp",
     imageAlt: "Arceus website designs showing the homepage, navigation, and CounselOS",
     imageWidth: 1920,
     imageHeight: 1080,
-    links: [],
+    links: [
+      {
+        label: "Explore Arceus Legal MCP",
+        href: "https://arceus.legal/mcp",
+        openInNewTab: true,
+      },
+    ],
   },
   {
     year: "2026",
     title: "Vector",
     company: "Gero Labs",
-    caption: ["More details coming soon."],
+    caption: [
+      "Vector was a generative AI platform that helped founders to create and run online businesses. This included building, hosting, and deploying apps as well as receiving payments, analytics, and a built-in CRM.",
+    ],
     video: "/quicklook_vector_2026.mp4",
     videoLabel: "Vector design overview",
     image: "/vector-cover.webp",
@@ -178,16 +189,26 @@ const workExamples = [
                     <span>Image / video placeholder</span>
                   </div>
                 )}
-                <figcaption>
+                <figcaption class:list={{ "work-table__caption--stacked": example.stackCaption }}>
                   <div class="work-table__caption">
                     {example.caption.map((paragraph) => (
                       <p>{paragraph}</p>
                     ))}
                   </div>
                   <div class="work-table__links">
-                    {example.links.map((link) => (
-                      <a href={link.href}>{link.label} ↗</a>
-                    ))}
+                    {example.links.map((link) => {
+                      const openInNewTab = "openInNewTab" in link && link.openInNewTab
+
+                      return (
+                        <a
+                          href={link.href}
+                          target={openInNewTab ? "_blank" : undefined}
+                          rel={openInNewTab ? "noopener" : undefined}
+                        >
+                          {link.label} ↗
+                        </a>
+                      )
+                    })}
                   </div>
                 </figcaption>
               </figure>
@@ -541,6 +562,11 @@ const workExamples = [
     color: rgb(209 213 219);
     font-size: 0.75rem;
     line-height: 1.45;
+  }
+
+  .work-table__caption--stacked {
+    flex-direction: column;
+    gap: 0.5rem;
   }
 
   .work-table__caption {
