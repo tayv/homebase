@@ -13,7 +13,7 @@ import "../styles/global.css"
     <link rel="icon" href="/favicon.ico?v=black-circle" sizes="16x16 32x32 48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="https://use.typekit.net/xze5sjk.css" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content="#000000" />
     <title>Taylor Vanderhelm</title>
@@ -32,13 +32,15 @@ import "../styles/global.css"
         class="mx-auto flex w-full max-w-3xl flex-col gap-10 py-12 font-mono text-sm font-light md:gap-14 md:pt-20 md:pb-16 md:text-base"
       >
         <header class="portfolio-header mx-auto flex w-fit max-w-full flex-col gap-3 text-center">
-          <h1 class="portfolio-name">Taylor Vanderhelm</h1>
+          <div>
+            <h1 class="portfolio-name">Taylor Vanderhelm</h1>
+            <p class="portfolio-tagline mt-1 text-sm font-semibold tracking-widest text-gray-100 uppercase">FULL-STACK DESIGNER</p>
+          </div>
           <nav
             aria-label="Social profiles"
             class="flex flex-wrap justify-center gap-x-3 gap-y-2 text-xs tracking-wider uppercase sm:gap-x-4 sm:tracking-widest"
           >
             <a href="https://linkedin.com/in/taylorvanderhelm">LinkedIn</a>
-            <a href="https://x.com/vantaylor_">X (Twitter)</a>
             <a href="https://github.com/tayv">GitHub</a>
           </nav>
         </header>
@@ -49,7 +51,7 @@ import "../styles/global.css"
               <li>
                 <span aria-hidden="true">–</span>
                 <span>
-                  Founding product designer at Gero Labs building <a
+                  Founding product designer and member of the technical team at Gero Labs, building <a
                     class="text-blue-400 underline"
                     href="https://arceus.legal/">arceus.legal</a
                   >, an AI-native law firm
@@ -64,8 +66,8 @@ import "../styles/global.css"
                 <span aria-hidden="true">–</span>
                 <span>
                   <a class="text-blue-400 underline" href="https://about.gitlab.com/gitlab-duo/"
-                    >GitLab Duo</a
-                  > [generative AI + agent platform] with the <a
+                    >GitLab Duo Agent Platform</a
+                  > with the <a
                     class="text-blue-400 underline"
                     href="https://about.gitlab.com/direction/ai-powered/">AI-Powered team</a
                   > at GitLab

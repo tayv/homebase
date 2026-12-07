@@ -1,18 +1,36 @@
+---
+const designLayers = ["Strategy", "Systems", "Product", "Brand"]
+
+const branchColumns = 4
+const characterInterval = 16
+const linePause = 60
+let nextLineAt = 480
+const treeRows = designLayers.map((label) => {
+  const characters = branchColumns + label.length
+  const duration = characters * characterInterval
+  const row = { label, characters, duration, delay: nextLineAt }
+  nextLineAt += duration + linePause
+  return row
+})
+---
+
 <portfolio-intro aria-labelledby="intro-title">
   <div class="intro-copy">
     <h1 id="intro-title" class="portfolio-name">
       Taylor Vanderhelm
     </h1>
-    <div class="intro-definitions">
-      <p>
-        <em>DESIGNER noun(1)</em> &nbsp;◦&nbsp; A PERSON WHO DEVISES OR EXECUTES
-        DESIGNS, ESPECIALLY ONE WHO CREATES FORMS, STRUCTURES, AND PATTERNS, AS
-        FOR WORKS OF ART OR MACHINES.
-      </p>
-      <p>
-        <em>DESIGNER noun(2)</em> &nbsp;◦&nbsp; A SCHEMER, INTRIGUER, OR
-        PLOTTER.
-      </p>
+    <div class="intro-tree-stage">
+      <div class="intro-tree" role="group" aria-label="Design disciplines" style={`--branch-width: ${branchColumns}ch`}>
+        {treeRows.map(({ label, characters, duration, delay }) => (
+          <div
+            class="intro-tree-row"
+            style={`--characters: ${characters}; --typing-duration: ${duration}ms; --typing-delay: ${delay}ms`}
+          >
+            <span class="intro-branch" aria-hidden="true"></span>
+            <span>{label}</span>
+          </div>
+        ))}
+      </div>
     </div>
   </div>
   <button
@@ -24,94 +42,89 @@
 </portfolio-intro>
 
 <script>
-  function typeDefinitions(definitions: HTMLElement) {
-    const startDelay = 850
-    const characterInterval = 9
-    const textNodes = document.createTreeWalker(
-      definitions,
-      NodeFilter.SHOW_TEXT
-    )
-    const characters: { node: Node; offset: number }[] = []
-
-    while (textNodes.nextNode()) {
-      const node = textNodes.currentNode
-      for (const match of (node.textContent ?? "").matchAll(/\S/gu)) {
-        characters.push({ node, offset: match.index + match[0].length })
-      }
-    }
-
-    const untyped = document.createRange()
-    untyped.selectNodeContents(definitions)
-    const untypedHighlight = new Highlight(untyped)
-    CSS.highlights.set("portfolio-intro-untyped", untypedHighlight)
-
-    const startsAt = performance.now() + startDelay
-    let frame: number
-
-    const stopTyping = () => {
-      cancelAnimationFrame(frame)
-      if (CSS.highlights.get("portfolio-intro-untyped") === untypedHighlight) {
-        CSS.highlights.delete("portfolio-intro-untyped")
-      }
-    }
-
-    const type = (now: number) => {
-      const count = Math.floor((now - startsAt) / characterInterval)
-      if (count >= characters.length) {
-        stopTyping()
-        return
-      }
-
-      const lastTyped = characters[count - 1]
-      if (lastTyped) untyped.setStart(lastTyped.node, lastTyped.offset)
-      frame = requestAnimationFrame(type)
-    }
-
-    frame = requestAnimationFrame(type)
-    return stopTyping
+  function getCenter(element: Element) {
+    const { left, top, width, height } = element.getBoundingClientRect()
+    return { x: left + width / 2, y: top + height / 2 }
   }
 
   function animateHandoff(intro: HTMLElement, portfolio: HTMLElement) {
     const introName = intro.querySelector(".portfolio-name")
-    const definitions = intro.querySelector(".intro-definitions")
-    const name = portfolio.querySelector(".portfolio-name")
-    const links = portfolio.querySelector(".portfolio-header nav")
+    const treeStage = intro.querySelector(".intro-tree-stage")
+    const tree = treeStage?.querySelector(".intro-tree")
+    const firstRow = tree?.firstElementChild
+    const header = portfolio.querySelector(".portfolio-header")
+    const name = header?.querySelector(".portfolio-name")
+    const tagline = header?.querySelector(".portfolio-tagline")
+    const links = header?.querySelector("nav")
     const content = portfolio.querySelector(".portfolio-content")
-    if (!introName || !definitions || !name || !links || !content) return []
+    if (!introName || !treeStage || !tree || !firstRow || !name || !tagline || !links || !content) return []
 
-    const start = introName.getBoundingClientRect()
-    const end = name.getBoundingClientRect()
-    const dx = start.left + start.width / 2 - (end.left + end.width / 2)
-    const dy = start.top + start.height / 2 - (end.top + end.height / 2)
-    const duration = Math.min(900, Math.max(560, 460 + Math.abs(dy) * 0.9))
-    const ease = "cubic-bezier(0.32, 0, 0.16, 1)"
-    const titleOpacity = getComputedStyle(introName).opacity
-    const definitionStyle = getComputedStyle(definitions)
-    const definitionStart = {
-      opacity: definitionStyle.opacity,
-      transform: definitionStyle.transform,
+    const start = getCenter(introName)
+    const end = getCenter(name)
+    const dx = start.x - end.x
+    const dy = start.y - end.y
+    const anchorY = getCenter(firstRow).y
+    const treeBounds = tree.getBoundingClientRect()
+    const anchorX = treeBounds.left + treeBounds.width / 2
+    const taglineCenter = getCenter(tagline)
+    const duration = Math.min(760, Math.max(530, 360 + Math.abs(dy) * 0.66))
+    const squashDuration = 380
+    const contactAt = squashDuration * 0.72
+    const transformOrigin = `50% ${anchorY - treeBounds.top}px`
+    const taglineX = anchorX - taglineCenter.x
+    const taglineY = anchorY - taglineCenter.y
+    const lift: KeyframeAnimationOptions = {
+      delay: contactAt,
+      duration,
+      easing: "cubic-bezier(0.25, 0.55, 0.25, 1)",
+      fill: "both",
     }
+    const titleOpacity = getComputedStyle(introName).opacity
 
     intro.dataset.leaving = ""
 
     return [
+      tree.animate(
+        [
+          { transform: "scaleY(1)", transformOrigin, opacity: 1, easing: "cubic-bezier(0.32, 0.08, 0.62, 1)" },
+          {
+            transform: "scaleY(0.13)",
+            opacity: 1,
+            offset: contactAt / squashDuration,
+            easing: "ease-out",
+          },
+          { transform: "scaleY(0.05)", transformOrigin, opacity: 0 },
+        ],
+        { duration: squashDuration, fill: "both" }
+      ),
+      treeStage.animate(
+        [{ transform: "translate(0px, 0px)" }, { transform: `translate(${-taglineX}px, ${-taglineY}px)` }],
+        lift
+      ),
       name.animate(
         [
           { transform: `translate(${dx}px, ${dy}px)`, opacity: titleOpacity },
           { transform: "none", opacity: 1 },
         ],
-        { duration, easing: ease, fill: "both" }
+        lift
       ),
-      definitions.animate(
-        [definitionStart, { transform: "translateY(-6px)", opacity: 0 }],
-        { duration: duration * 0.32, easing: "ease-out", fill: "both" }
+      tagline.animate(
+        [{ transform: `translate(${taglineX}px, ${taglineY}px)` }, { transform: "translate(0px, 0px)" }],
+        lift
+      ),
+      tagline.animate(
+        [
+          { clipPath: "inset(44% 0 44%)", opacity: 0 },
+          { clipPath: "inset(0)", opacity: 1 },
+        ],
+        { delay: contactAt, duration: squashDuration - contactAt, easing: "ease-out", fill: "both" }
       ),
       links.animate(
         [{ transform: "translateY(6px)", opacity: 0 }, { transform: "none", opacity: 1 }],
-        { delay: duration * 0.60, duration: duration * 0.40, easing: "ease-out", fill: "both" }
+        { delay: contactAt + duration * 0.60, duration: duration * 0.40, easing: "ease-out", fill: "both" }
       ),
       content.animate([{ opacity: 0 }, { opacity: 1 }], {
-        delay: duration * 0.72,
+        delay: contactAt + duration * 0.72,
         duration: duration * 0.44,
         easing: "ease-out",
         fill: "both",
@@ -122,29 +135,17 @@
   class PortfolioIntro extends HTMLElement {
     #timer?: number
     #input?: AbortController
-    #stopTyping?: () => void
-    #handoff: Animation[] = []
+    #animations: Animation[] = []
 
     connectedCallback() {
       const portfolio =
         this.parentElement?.querySelector<HTMLElement>("#portfolio")
       const skipButton = this.querySelector("button")
-      const definitions = this.querySelector<HTMLElement>(".intro-definitions")
       if (!portfolio || !skipButton || this.hidden) return
 
       const reducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
       ).matches
-      if (
-        definitions &&
-        !reducedMotion &&
-        typeof Highlight !== "undefined" &&
-        CSS.highlights
-      ) {
-        this.dataset.typing = ""
-        this.#stopTyping = typeDefinitions(definitions)
-      }
-
       this.dataset.active = ""
       portfolio.inert = true
       const input = new AbortController()
@@ -158,10 +159,12 @@
         window.scrollTo({ top: 0, behavior: "instant" })
 
         if (!reducedMotion) {
-          this.#handoff = animateHandoff(this, portfolio)
-          await Promise.allSettled(
-            this.#handoff.map((animation) => animation.finished)
-          )
+          const viewportWidth = document.documentElement.clientWidth
+          window.addEventListener("resize", () => {
+            if (document.documentElement.clientWidth !== viewportWidth) this.#stopAnimations()
+          }, { signal })
+          this.#animations = animateHandoff(this, portfolio)
+          await Promise.allSettled(this.#animations.map((animation) => animation.finished))
           if (signal.aborted) return
         }
 
@@ -171,8 +174,7 @@
         delete this.dataset.active
         delete this.dataset.leaving
         input.abort()
-        this.#stopTyping?.()
-        this.#stopHandoff()
+        this.#stopAnimations()
         portfolio.inert = false
         if (moveFocus) portfolio.focus({ preventScroll: true })
       }
@@ -183,20 +185,19 @@
         event.preventDefault()
         if (!event.repeat) void reveal()
       }, { signal })
-      this.#timer = window.setTimeout(reveal, 6000)
+      this.#timer = window.setTimeout(reveal, 3400)
     }
 
     disconnectedCallback() {
       window.clearTimeout(this.#timer)
       this.#timer = undefined
       this.#input?.abort()
-      this.#stopTyping?.()
-      this.#stopHandoff()
+      this.#stopAnimations()
     }
 
-    #stopHandoff() {
-      for (const animation of this.#handoff) animation.cancel()
-      this.#handoff = []
+    #stopAnimations() {
+      for (const animation of this.#animations) animation.cancel()
+      this.#animations = []
     }
   }
 
@@ -204,6 +205,10 @@
 </script>
 
 <style>
+  :global(html:has(> body > portfolio-intro)) {
+    scrollbar-gutter: stable;
+  }
+
   :global(html:has(> body > portfolio-intro[data-active])) {
     overflow: hidden;
     overflow-anchor: none;
@@ -211,9 +216,10 @@
 
   portfolio-intro {
     display: grid;
-    min-height: 100dvh;
+    min-height: 100svh;
     place-items: center;
-    padding: 1.5rem;
+    align-items: safe center;
+    padding: 1.5rem 1.25rem;
     color: #fff;
     text-align: center;
     font-family: divenire, sans-serif;
@@ -227,7 +233,10 @@
     position: fixed;
     z-index: 50;
     inset: 0;
+    min-height: 0;
     overflow: auto;
+    overscroll-behavior: contain;
+    touch-action: manipulation;
     cursor: pointer;
   }
 
@@ -242,25 +251,65 @@
   .intro-copy {
     width: 100%;
     max-width: 24rem;
-    letter-spacing: 0.1em;
+  }
+
+  @media (min-width: 40rem) {
+    portfolio-intro {
+      padding-inline: 1.5rem;
+    }
   }
 
   h1 {
     margin: 0 0 0.75em;
   }
 
-  .intro-definitions {
+  .intro-tree {
     display: grid;
-    gap: 0.5rem;
-    padding-inline: 1.5rem;
-    font-size: 0.875rem;
-    font-weight: 300;
-    line-height: 1.25rem;
-    text-wrap: pretty;
+    justify-items: start;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-variant-ligatures: none;
+    font-size: clamp(0.75rem, 2.8vw, 0.9375rem);
+    line-height: 1.55;
+    text-align: left;
   }
 
-  :global(::highlight(portfolio-intro-untyped)) {
-    color: transparent;
+  .intro-tree-row {
+    display: flex;
+    white-space: nowrap;
+  }
+
+  .intro-branch {
+    position: relative;
+    flex: none;
+    width: var(--branch-width);
+    color: #a1a1aa;
+  }
+
+  .intro-branch::before,
+  .intro-branch::after {
+    position: absolute;
+    left: 0.5ch;
+    background: currentColor;
+    content: "";
+  }
+
+  .intro-branch::before {
+    top: 0;
+    bottom: 0;
+    width: 1px;
+  }
+
+  .intro-branch::after {
+    top: 50%;
+    right: 1ch;
+    height: 1px;
+  }
+
+  .intro-tree-row:last-child .intro-branch::before {
+    bottom: 50%;
   }
 
   portfolio-intro:not([data-active]) button {
@@ -277,8 +326,12 @@
       animation: intro-copy-in 650ms 120ms ease-out both;
     }
 
-    [data-active]:not([data-typing]) .intro-definitions {
-      animation: intro-copy-in 750ms 900ms ease-out both;
+    [data-active] .intro-tree-row {
+      animation: intro-type-line var(--typing-duration) steps(var(--characters)) var(--typing-delay) backwards;
+    }
+
+    [data-leaving] .intro-tree-row {
+      animation-play-state: paused;
     }
   }
 
@@ -286,6 +339,16 @@
     from {
       opacity: 0;
       transform: translateY(0.25rem);
+    }
+  }
+
+  @keyframes intro-type-line {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+
+    to {
+      clip-path: inset(0);
     }
   }
 </style>
