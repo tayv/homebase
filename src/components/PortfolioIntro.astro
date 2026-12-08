@@ -1,17 +1,5 @@
 ---
-const designLayers = ["Strategy", "Systems", "Product", "Brand"]
-
-const branchColumns = 4
-const characterInterval = 16
-const linePause = 60
-let nextLineAt = 480
-const treeRows = designLayers.map((label) => {
-  const characters = branchColumns + label.length
-  const duration = characters * characterInterval
-  const row = { label, characters, duration, delay: nextLineAt }
-  nextLineAt += duration + linePause
-  return row
-})
+const options = ["Strategy", "Systems", "Product", "Brand", "All of the above"]
 ---
 
 <portfolio-intro aria-labelledby="intro-title">
@@ -19,17 +7,23 @@ const treeRows = designLayers.map((label) => {
     <h1 id="intro-title" class="portfolio-name">
       Taylor Vanderhelm
     </h1>
-    <div class="intro-tree-stage">
-      <div class="intro-tree" role="group" aria-label="Design disciplines" style={`--branch-width: ${branchColumns}ch`}>
-        {treeRows.map(({ label, characters, duration, delay }) => (
-          <div
-            class="intro-tree-row"
-            style={`--characters: ${characters}; --typing-duration: ${duration}ms; --typing-delay: ${delay}ms`}
-          >
-            <span class="intro-branch" aria-hidden="true"></span>
-            <span>{label}</span>
-          </div>
-        ))}
+    <div class="intro-menu-stage">
+      <div class="intro-menu">
+        <span class="intro-cursor" aria-hidden="true">
+          <span class="intro-orb">
+            <span class="orb-axis">
+              <span class="orb-equator"></span>
+              <span class="orb-meridians"><span class="orb-meridian"></span></span>
+            </span>
+          </span>
+        </span>
+        <ul aria-label="Design disciplines">
+          {options.map((label, index) => (
+            <li class="intro-option" data-current={index === 0 ? "" : undefined} style={`--row-index: ${index}`}>
+              <span>{label}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   </div>
@@ -49,28 +43,28 @@ const treeRows = designLayers.map((label) => {
 
   function animateHandoff(intro: HTMLElement, portfolio: HTMLElement) {
     const introName = intro.querySelector(".portfolio-name")
-    const treeStage = intro.querySelector(".intro-tree-stage")
-    const tree = treeStage?.querySelector(".intro-tree")
-    const firstRow = tree?.firstElementChild
+    const menuStage = intro.querySelector(".intro-menu-stage")
+    const menu = menuStage?.querySelector(".intro-menu")
+    const currentRow = menu?.querySelector("[data-current]")
     const header = portfolio.querySelector(".portfolio-header")
     const name = header?.querySelector(".portfolio-name")
     const tagline = header?.querySelector(".portfolio-tagline")
     const links = header?.querySelector("nav")
     const content = portfolio.querySelector(".portfolio-content")
-    if (!introName || !treeStage || !tree || !firstRow || !name || !tagline || !links || !content) return []
+    if (!introName || !menuStage || !menu || !currentRow || !name || !tagline || !links || !content) return []
 
     const start = getCenter(introName)
     const end = getCenter(name)
     const dx = start.x - end.x
     const dy = start.y - end.y
-    const anchorY = getCenter(firstRow).y
-    const treeBounds = tree.getBoundingClientRect()
-    const anchorX = treeBounds.left + treeBounds.width / 2
+    const anchorY = getCenter(currentRow).y
+    const menuBounds = menu.getBoundingClientRect()
+    const anchorX = menuBounds.left + menuBounds.width / 2
     const taglineCenter = getCenter(tagline)
-    const duration = Math.min(760, Math.max(530, 360 + Math.abs(dy) * 0.66))
-    const squashDuration = 380
-    const contactAt = squashDuration * 0.72
-    const transformOrigin = `50% ${anchorY - treeBounds.top}px`
+    const duration = Math.min(680, Math.max(460, 320 + Math.abs(dy) * 0.66))
+    const squashDuration = 260
+    const contactAt = 175
+    const transformOrigin = `50% ${anchorY - menuBounds.top}px`
     const taglineX = anchorX - taglineCenter.x
     const taglineY = anchorY - taglineCenter.y
     const lift: KeyframeAnimationOptions = {
@@ -84,20 +78,21 @@ const treeRows = designLayers.map((label) => {
     intro.dataset.leaving = ""
 
     return [
-      tree.animate(
+      menu.animate(
         [
           { transform: "scaleY(1)", transformOrigin, opacity: 1, easing: "cubic-bezier(0.32, 0.08, 0.62, 1)" },
           {
-            transform: "scaleY(0.13)",
+            transform: "scale(0.94, 0.1)",
+            transformOrigin,
             opacity: 1,
             offset: contactAt / squashDuration,
             easing: "ease-out",
           },
-          { transform: "scaleY(0.05)", transformOrigin, opacity: 0 },
+          { transform: "scale(0.9, 0.04)", transformOrigin, opacity: 0 },
         ],
         { duration: squashDuration, fill: "both" }
       ),
-      treeStage.animate(
+      menuStage.animate(
         [{ transform: "translate(0px, 0px)" }, { transform: `translate(${-taglineX}px, ${-taglineY}px)` }],
         lift
       ),
@@ -141,7 +136,9 @@ const treeRows = designLayers.map((label) => {
       const portfolio =
         this.parentElement?.querySelector<HTMLElement>("#portfolio")
       const skipButton = this.querySelector("button")
-      if (!portfolio || !skipButton || this.hidden) return
+      const menu = this.querySelector<HTMLElement>(".intro-menu")
+      const rows = [...this.querySelectorAll<HTMLElement>(".intro-option")]
+      if (!portfolio || !skipButton || !menu || rows.length < 2 || this.hidden) return
 
       const reducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
@@ -172,6 +169,7 @@ const treeRows = designLayers.map((label) => {
         window.scrollTo({ top: 0, behavior: "instant" })
         this.hidden = true
         delete this.dataset.active
+        delete this.dataset.confirmed
         delete this.dataset.leaving
         input.abort()
         this.#stopAnimations()
@@ -185,7 +183,36 @@ const treeRows = designLayers.map((label) => {
         event.preventDefault()
         if (!event.repeat) void reveal()
       }, { signal })
-      this.#timer = window.setTimeout(reveal, 3400)
+      if (reducedMotion) {
+        this.#timer = window.setTimeout(reveal, 0)
+        return
+      }
+
+      const firstRowDelay = 430
+      const rowInterval = 345
+      const revealDuration = 280
+      menu.style.setProperty("--first-row-delay", `${firstRowDelay}ms`)
+      menu.style.setProperty("--row-interval", `${rowInterval}ms`)
+      menu.style.setProperty("--row-reveal-duration", `${revealDuration}ms`)
+
+      let currentRow = 0
+      const confirm = () => {
+        const flashDuration = 400
+        this.style.setProperty("--confirm-duration", `${flashDuration}ms`)
+        this.dataset.confirmed = ""
+        this.#timer = window.setTimeout(reveal, flashDuration + 20)
+      }
+      const advance = () => {
+        delete rows[currentRow].dataset.current
+        currentRow += 1
+        rows[currentRow].dataset.current = ""
+        menu.style.setProperty("--current-row", String(currentRow))
+        this.#timer = currentRow === rows.length - 1
+          ? window.setTimeout(confirm, 440)
+          : window.setTimeout(advance, 360)
+      }
+      const menuReadyAt = firstRowDelay + (rows.length - 1) * rowInterval + revealDuration
+      this.#timer = window.setTimeout(advance, menuReadyAt + 90)
     }
 
     disconnectedCallback() {
@@ -263,53 +290,119 @@ const treeRows = designLayers.map((label) => {
     margin: 0 0 0.75em;
   }
 
-  .intro-tree {
-    display: grid;
-    justify-items: start;
+  .intro-menu {
+    --cursor-width: 2rem;
+    --row-height: 1.75em;
+    position: relative;
     width: fit-content;
     max-width: 100%;
     margin: 0 auto;
+    padding-inline-start: var(--cursor-width);
     font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
     font-variant-ligatures: none;
-    font-size: clamp(0.75rem, 2.8vw, 0.9375rem);
-    line-height: 1.55;
+    font-size: clamp(0.875rem, 3vw, 1rem);
     text-align: left;
   }
 
-  .intro-tree-row {
-    display: flex;
+  .intro-menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .intro-option {
+    display: grid;
+    align-items: center;
+    height: var(--row-height);
+    margin: 0;
+    padding: 0;
+    color: #d4d4d8;
     white-space: nowrap;
   }
 
-  .intro-branch {
-    position: relative;
-    flex: none;
-    width: var(--branch-width);
-    color: #a1a1aa;
+  .intro-option::before {
+    content: none;
   }
 
-  .intro-branch::before,
-  .intro-branch::after {
+  .intro-option span {
+    width: fit-content;
+    padding: 0.08em 0.38em;
+    line-height: 1.25;
+  }
+
+  .intro-option[data-current] span {
+    background: #fff2;
+    color: #fff;
+  }
+
+  .intro-cursor {
     position: absolute;
-    left: 0.5ch;
-    background: currentColor;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    display: grid;
+    place-items: center;
+    width: var(--cursor-width);
+    height: var(--row-height);
+    color: #fff;
+    transform: translateY(calc(var(--current-row, 0) * 100%));
+  }
+
+  .intro-orb {
+    position: relative;
+    width: 1rem;
+    aspect-ratio: 1;
+    border: 1px solid #fff;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 27%, #fff2, transparent 66%);
+    box-shadow: 0 0 0.25rem #fff2;
+  }
+
+  [data-confirmed] .intro-orb {
+    background: #fff;
+  }
+
+  [data-confirmed] .orb-axis {
+    display: none;
+  }
+
+  .orb-axis,
+  .orb-meridians {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+  }
+
+  .orb-axis {
+    transform: rotateZ(-22deg) rotateX(25deg);
+  }
+
+  .orb-equator,
+  .orb-meridian,
+  .orb-meridians::before,
+  .orb-meridians::after {
+    position: absolute;
+    inset: 0;
+    border: 1px solid #fffa;
+    border-radius: 50%;
+  }
+
+  .orb-equator {
+    border-style: dotted;
+    transform: rotateX(90deg);
+  }
+
+  .orb-meridians::before,
+  .orb-meridians::after {
+    border-color: #fff6;
     content: "";
   }
 
-  .intro-branch::before {
-    top: 0;
-    bottom: 0;
-    width: 1px;
+  .orb-meridians::before {
+    transform: rotateY(60deg);
   }
 
-  .intro-branch::after {
-    top: 50%;
-    right: 1ch;
-    height: 1px;
-  }
-
-  .intro-tree-row:last-child .intro-branch::before {
-    bottom: 50%;
+  .orb-meridians::after {
+    transform: rotateY(120deg);
   }
 
   portfolio-intro:not([data-active]) button {
@@ -326,11 +419,26 @@ const treeRows = designLayers.map((label) => {
       animation: intro-copy-in 650ms 120ms ease-out both;
     }
 
-    [data-active] .intro-tree-row {
-      animation: intro-type-line var(--typing-duration) steps(var(--characters)) var(--typing-delay) backwards;
+    [data-active] .intro-option span {
+      animation: intro-row-in var(--row-reveal-duration) cubic-bezier(0.18, 0.72, 0.25, 1)
+        calc(var(--first-row-delay) + var(--row-index, 0) * var(--row-interval)) both;
     }
 
-    [data-leaving] .intro-tree-row {
+    [data-active] .intro-orb {
+      animation: intro-orb-in var(--row-reveal-duration) ease-out var(--first-row-delay) both;
+    }
+
+    [data-active] .orb-meridians {
+      animation: intro-orb-spin 3.2s linear var(--first-row-delay) infinite;
+    }
+
+    [data-confirmed] .intro-option[data-current] span {
+      animation: intro-confirm var(--confirm-duration) step-end;
+    }
+
+    [data-leaving] .intro-option span,
+    [data-leaving] .intro-orb,
+    [data-leaving] .orb-meridians {
       animation-play-state: paused;
     }
   }
@@ -342,13 +450,42 @@ const treeRows = designLayers.map((label) => {
     }
   }
 
-  @keyframes intro-type-line {
+  @keyframes intro-row-in {
     from {
-      clip-path: inset(0 100% 0 0);
+      clip-path: inset(48% 55% 48% 0);
+      opacity: 0;
+      transform: translateX(-0.2em) scaleX(0.92);
     }
 
     to {
       clip-path: inset(0);
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes intro-orb-in {
+    from {
+      opacity: 0;
+      scale: 0.7;
+    }
+  }
+
+  @keyframes intro-orb-spin {
+    to {
+      transform: rotateY(360deg);
+    }
+  }
+
+  @keyframes intro-confirm {
+    0%, 80% {
+      background-color: #eee;
+      color: #101010;
+    }
+
+    35%, 95%, 100% {
+      background-color: #fff2;
+      color: #fff;
     }
   }
 </style>
