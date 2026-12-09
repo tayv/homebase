@@ -19,7 +19,7 @@ import "../styles/global.css"
     <title>Taylor Vanderhelm</title>
     <ClientRouter />
   </head>
-  <body class="isolate bg-black font-['divenire-mono','sans-serif'] text-white">
+  <body class="portfolio-page isolate bg-black font-['divenire-mono','sans-serif'] text-white">
     <CamoBackdrop />
     <PortfolioIntro />
     <main
@@ -29,25 +29,25 @@ import "../styles/global.css"
       class="px-5 sm:px-6"
     >
       <div
-        class="mx-auto flex w-full max-w-3xl flex-col gap-10 py-12 font-mono text-sm font-light md:gap-14 md:pt-20 md:pb-16 md:text-base"
+        class="mx-auto flex w-full max-w-3xl flex-col gap-10 py-12 font-mono font-light md:gap-14 md:pt-20 md:pb-16"
       >
         <header class="portfolio-header mx-auto flex w-fit max-w-full flex-col gap-3 text-center">
           <div>
             <h1 class="portfolio-name">Taylor Vanderhelm</h1>
-            <p class="portfolio-tagline mt-1 text-sm font-semibold tracking-widest text-gray-100 uppercase">Full Stack Developer</p>
+            <p class="portfolio-tagline portfolio-label mt-2">Full Stack Developer</p>
           </div>
           <nav
             aria-label="Social profiles"
-            class="flex flex-wrap justify-center gap-x-3 gap-y-2 text-xs tracking-wider uppercase sm:gap-x-4 sm:tracking-widest"
+            class="portfolio-meta flex flex-wrap justify-center gap-x-3 gap-y-2 tracking-wider uppercase sm:gap-x-4 sm:tracking-widest"
           >
             <a href="https://linkedin.com/in/taylorvanderhelm">LinkedIn</a>
             <a href="https://github.com/tayv">GitHub</a>
           </nav>
         </header>
-        <div class="portfolio-content flex flex-col gap-8 md:gap-10">
+        <div class="portfolio-content flex flex-col gap-10 md:gap-12">
           <section aria-labelledby="currently-heading">
-            <h2 id="currently-heading" class="mb-4 text-sm font-semibold tracking-widest text-gray-100 uppercase">Currently</h2>
-            <ul class="experience-list grid gap-1.5 text-sm leading-relaxed font-thin text-pretty text-gray-200">
+            <h2 id="currently-heading" class="portfolio-label mb-4">Currently</h2>
+            <ul class="experience-list grid gap-1.5 leading-relaxed font-thin text-pretty text-gray-200">
               <li>
                 <span aria-hidden="true">–</span>
                 <span>
@@ -60,8 +60,8 @@ import "../styles/global.css"
             </ul>
           </section>
           <section aria-labelledby="previous-heading">
-            <h2 id="previous-heading" class="mb-4 text-sm font-semibold tracking-widest text-gray-100 uppercase">Previous</h2>
-            <ul class="experience-list grid gap-1.5 text-sm leading-relaxed font-thin text-pretty text-gray-200">
+            <h2 id="previous-heading" class="portfolio-label mb-4">Previous</h2>
+            <ul class="experience-list grid gap-1.5 leading-relaxed font-thin text-pretty text-gray-200">
               <li>
                 <span aria-hidden="true">–</span>
                 <span>
@@ -98,7 +98,7 @@ import "../styles/global.css"
             </ul>
           </section>
           <section aria-labelledby="work-heading">
-            <h2 id="work-heading" class="mb-4 text-sm font-semibold tracking-widest text-gray-100 uppercase">Work Examples</h2>
+            <h2 id="work-heading" class="portfolio-label mb-0.5 md:mb-3">Work Examples</h2>
             <div class="overflow-x-auto pb-1">
               <WorkExamples />
             </div>
@@ -113,6 +113,11 @@ import "../styles/global.css"
             display: inline-flex;
             align-items: flex-start;
             min-height: 44px;
+          }
+
+          .experience-list {
+            row-gap: 0.625rem;
+            line-height: 1.75;
           }
         }
 
