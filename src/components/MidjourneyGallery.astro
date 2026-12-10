@@ -14,7 +14,7 @@ const imageOrder = [
   { file: "sparkles", alt: "Glints of light in darkness" },
   { file: "gold-dragon", alt: "Gold dragon line art on a black background" },
   { file: "paper-dragon", alt: "White folded-paper dragon against a black background" },
-  { file: "metallic-dragon", alt: "Angular metallic dragon in profile" },
+  { file: "black-dragon", alt: "Black dragon in profile against a blue-gray background", position: "center 35%" },
   { file: "marble-dragon", alt: "White marble dragon with dark veining against a black background" },
   { file: "inlet-bay", alt: "Coastal inlet seen through motion blur" },
   { file: "lands-end", alt: "Windswept trees above the coast at Lands End" },
@@ -30,7 +30,7 @@ const images = imageOrder.map((image) => {
     }
   }
 
-  return { src: `/carousel/${image.file}.webp`, alt: image.alt }
+  return { src: `/carousel/${image.file}.webp`, alt: image.alt, position: image.position }
 })
 ---
 
@@ -43,11 +43,12 @@ const images = imageOrder.map((image) => {
   </h2>
   <div class="grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-6 md:grid-cols-4">
     {
-      images.map(({ src, alt }) => (
+      images.map(({ src, alt, position }) => (
         <img
           class="aspect-[4/3] w-full min-w-0 object-cover grayscale transition-[filter] duration-300 ease-out hover:grayscale-0 motion-reduce:transition-none"
           src={src}
           alt={alt}
+          style={position ? `object-position: ${position}` : undefined}
           loading="lazy"
           decoding="async"
         />
