@@ -7,7 +7,6 @@ const workExamples = [
     caption: [
       "Created the brand and help build the Counsel OS platform. Currently own development of the MCP and marketplace connectors.",
     ],
-    stackCaption: true,
     video: "/QuickLook_Arceus_2026.mp4",
     videoLabel: "Arceus design overview",
     image: "/arceus-cover.webp",
@@ -24,10 +23,10 @@ const workExamples = [
   },
   {
     year: "2026",
-    title: "Vector",
+    title: "Vector Brand + Platform",
     company: "Gero Labs",
     caption: [
-      "Vector was a generative AI platform that helped founders create and run online businesses. Founders could build, deploy, and host apps, accept payments, track operational metrics, and manage customer relationships with a built-in CRM.",
+      "Created the brand and marketing website. Designed and built platform components and prototyped new product features. Vector enabled founders to build, deploy, and host AI-generated apps, accept payments, track business performance, and manage customer relationships in one place.",
     ],
     video: "/quicklook_vector_2026.mp4",
     videoLabel: "Vector design overview",
@@ -42,7 +41,7 @@ const workExamples = [
     title: "AI Catalog for GitLab Duo Agent Platform",
     company: "GitLab",
     caption: [
-      "Lead designer for the GitLab Duo Agent Platform catalog. The catalog serves as an organization's SSOT so teams can build, share, and govern verifiable agents and workflows.",
+      "Lead designer for the GitLab Duo Agent Platform catalog. The catalog serves as an organization's control plane for building, sharing, and governing verifiable agents and workflows.",
     ],
     video: "/GitLabAICatalog.mp4",
     videoCaptions: "/GitLabAICatalog.en.vtt",
@@ -189,27 +188,29 @@ const workExamples = [
                     <span>Image / video placeholder</span>
                   </div>
                 )}
-                <figcaption class:list={{ "work-table__caption--stacked": example.stackCaption }}>
+                <figcaption>
                   <div class="work-table__caption">
                     {example.caption.map((paragraph) => (
                       <p>{paragraph}</p>
                     ))}
                   </div>
-                  <div class="work-table__links">
-                    {example.links.map((link) => {
-                      const openInNewTab = "openInNewTab" in link && link.openInNewTab
+                  {example.links.length > 0 && (
+                    <div class="work-table__links">
+                      {example.links.map((link) => {
+                        const openInNewTab = "openInNewTab" in link && link.openInNewTab
 
-                      return (
-                        <a
-                          href={link.href}
-                          target={openInNewTab ? "_blank" : undefined}
-                          rel={openInNewTab ? "noopener" : undefined}
-                        >
-                          {link.label} ↗
-                        </a>
-                      )
-                    })}
-                  </div>
+                        return (
+                          <a
+                            href={link.href}
+                            target={openInNewTab ? "_blank" : undefined}
+                            rel={openInNewTab ? "noopener" : undefined}
+                          >
+                            {link.label} ↗
+                          </a>
+                        )
+                      })}
+                    </div>
+                  )}
                 </figcaption>
               </figure>
             </div>
@@ -553,17 +554,12 @@ const workExamples = [
   figcaption {
     display: flex;
     align-items: flex-start;
-    justify-content: space-between;
-    gap: 1rem;
+    flex-direction: column;
+    gap: 0.5rem;
     padding-top: 0.65rem;
     color: rgb(209 213 219);
     font-size: var(--portfolio-font-meta);
     line-height: 1.45;
-  }
-
-  .work-table__caption--stacked {
-    flex-direction: column;
-    gap: 0.5rem;
   }
 
   .work-table__caption {
@@ -580,7 +576,7 @@ const workExamples = [
 
   .work-table__links {
     display: flex;
-    flex-shrink: 0;
+    flex-wrap: wrap;
     gap: 0.75rem;
   }
 
@@ -638,15 +634,6 @@ const workExamples = [
 
     .work-table__panel {
       padding-left: 0;
-    }
-
-    figcaption {
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    .work-table__links {
-      flex-wrap: wrap;
     }
   }
 
