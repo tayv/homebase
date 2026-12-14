@@ -1,0 +1,494 @@
+---
+const roles = [
+  {
+    icon: "arceus",
+    title: "Founding Product Designer",
+    subtitle: "Gero Labs · Arceus Legal",
+    description: [
+      {
+        text: " Founding product designer and member of the technical team at Gero Labs, building ",
+      },
+      { text: "arceus.legal", href: "https://arceus.legal/" },
+      { text: ", an AI-native law firm " },
+    ],
+  },
+  {
+    icon: "duo",
+    title: "Lead Designer, AI Catalog",
+    subtitle: "GitLab Duo Agent Platform",
+    description: [
+      { text: " " },
+      {
+        text: "GitLab Duo Agent Platform",
+        href: "https://about.gitlab.com/gitlab-duo/",
+      },
+      { text: " with the " },
+      {
+        text: "AI-Powered team",
+        href: "https://about.gitlab.com/direction/ai-powered/",
+      },
+      { text: " at GitLab " },
+    ],
+  },
+  {
+    icon: "tanuki",
+    title: "Senior Product Designer",
+    subtitle: "Workspaces and Web IDE at GitLab",
+    description: [
+      {
+        text: " Cloud Development Environments and browser-based IDEs [GitLab ",
+      },
+      {
+        text: "Workspaces",
+        href: "https://about.gitlab.com/direction/create/remote_development/workspaces/",
+      },
+      { text: " and " },
+      {
+        text: "Web IDE",
+        href: "https://about.gitlab.com/direction/create/remote_development/web_ide/",
+      },
+      { text: "] " },
+    ],
+  },
+  {
+    icon: "synopsys",
+    title: "Senior UX Designer",
+    subtitle: "Synopsys R&D",
+    description: [
+      { text: "Enterprise security scanning tools [Synopsys R&D]" },
+    ],
+  },
+  {
+    icon: "lawdepot",
+    title: "Product UX Manager",
+    subtitle: "LawDepot",
+    description: [{ text: "Automated legal contracts [LegalTech SaaS]" }],
+  },
+]
+---
+
+<div class="experience">
+  {["Currently", "Previous"].map((label, index) => (
+    <section aria-labelledby={label.toLowerCase() + "-heading"}>
+      <h2 class="portfolio-label" id={label.toLowerCase() + "-heading"}>
+        {label}
+      </h2>
+      {(index === 0 ? roles.slice(0, 1) : roles.slice(1)).map((role) => (
+        <details class="portfolio-card">
+          <summary>
+            <span class:list={["icon", role.icon]} aria-hidden="true">
+              <chrome-mark class="mark">
+                <img
+                  src={"/roles/" + role.icon + ".webp"}
+                  alt=""
+                  width="240"
+                  height="240"
+                />
+                {role.icon === "tanuki" && (
+                  <img
+                    class="color"
+                    src="/roles/tanuki-color.webp"
+                    alt=""
+                    width="320"
+                    height="320"
+                  />
+                )}
+                <canvas></canvas>
+              </chrome-mark>
+            </span>
+            <span>
+              <strong>{role.title}</strong>
+              <small>{role.subtitle}</small>
+            </span>
+          </summary>
+          <div class="copy">
+            <p>
+              {role.description.map((part) =>
+                "href" in part ? <a href={part.href}>{part.text}</a> : part.text
+              )}
+            </p>
+          </div>
+        </details>
+      ))}
+    </section>
+  ))}
+</div>
+<style>
+  .experience {
+    width: 100%;
+    max-width: 34rem;
+    grid-template-columns: minmax(0, 1fr);
+    margin: auto;
+    display: grid;
+    gap: 36px;
+  }
+  section {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  h2 {
+    padding-left: 12px;
+    color: #c4c4ca;
+  }
+  .arceus .mark {
+    mask: url("/roles/arceus-mask.svg") center / contain no-repeat;
+    transform: translateY(-5%) scale(0.8);
+  }
+  .arceus canvas {
+    opacity: 0.48;
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    list-style: none;
+    cursor: pointer;
+    padding: 14px 20px 14px 14px;
+    border-radius: 22px;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:active {
+    background: #ffffff09;
+  }
+  summary:focus-visible,
+  a:focus-visible {
+    outline: 2px solid #ff935e;
+  }
+  .icon {
+    position: relative;
+    flex: none;
+    width: 56px;
+    height: 56px;
+    overflow: hidden;
+    /* Screen the complete logo and reflection against the card. */
+    mix-blend-mode: screen;
+  }
+  summary > span:last-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  small {
+    display: block;
+    color: #b5b5bb;
+    font-size: 14px;
+    margin-top: 4px;
+  }
+  strong {
+    display: block;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.4px;
+  }
+  summary:after {
+    content: "";
+    flex: none;
+    width: 16px;
+    height: 16px;
+    margin-left: auto;
+    background:
+      linear-gradient(currentColor 0 0) center/100% 2px no-repeat,
+      linear-gradient(currentColor 0 0) center/2px 100% no-repeat;
+    color: #b5b5bb;
+  }
+  details[open] summary:after {
+    background-size:
+      100% 2px,
+      2px 0;
+  }
+  @media (max-width: 365px) {
+    summary {
+      gap: 10px;
+      padding: 12px;
+    }
+    .icon {
+      width: 46px;
+      height: 46px;
+    }
+    strong {
+      font-size: 16px;
+    }
+  }
+  .copy {
+    margin: 0 20px;
+    padding: 2px 0 16px;
+  }
+  p {
+    font-size: 15px;
+    color: #c7c7cc;
+    line-height: 1.45;
+    margin: 0 0 4px;
+  }
+  a {
+    color: #ff9966;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    summary:after {
+      transition: background-size 0.23s ease;
+    }
+    details::details-content {
+      interpolate-size: allow-keywords;
+      height: 0;
+      overflow: hidden;
+      transition:
+        height 0.25s ease,
+        content-visibility 0.25s allow-discrete;
+    }
+    details[open]::details-content {
+      height: auto;
+    }
+  }
+  img,
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  canvas {
+    mix-blend-mode: soft-light;
+  }
+  canvas:not([data-ready]) {
+    visibility: hidden;
+  }
+
+  .mark {
+    position: absolute;
+    inset: 0;
+    background: black;
+    isolation: isolate;
+  }
+  details {
+    --mono: 1;
+  }
+  @media (hover: hover) {
+    details:hover {
+      --mono: 0;
+    }
+  }
+  @media (hover: none) {
+    details[open] {
+      --mono: 0;
+    }
+  }
+  details:has(:focus-visible) {
+    --mono: 0;
+  }
+  .mark {
+    filter: grayscale(var(--mono));
+  }
+  /* The silver Tanuki already has a printed screen. Add fine dots over
+     the other reflections without lifting the black outside each logo. */
+  .icon:not(.tanuki) .mark::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, #111 22%, #eee 45%) 0 0 / 2px 2px;
+    mix-blend-mode: soft-light;
+    opacity: calc(0.55 * var(--mono));
+  }
+  .tanuki img:first-child {
+    opacity: var(--mono);
+  }
+  .tanuki .color {
+    opacity: calc(1 - var(--mono));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .mark {
+      transition: filter 240ms ease;
+    }
+    .tanuki img,
+    .icon:not(.tanuki) .mark::after {
+      transition: opacity 240ms ease;
+    }
+  }
+  .tanuki img {
+    transform: scale(0.94);
+  }
+  .duo img {
+    transform: translate(1%, 2%) scale(0.86);
+  }
+  .synopsys img {
+    transform: translate(1%, 2%) scale(0.8);
+  }
+  .lawdepot img {
+    filter: brightness(1.65) saturate(1.12);
+    transform: translate(0, 2%) scale(0.86);
+  }
+</style>
+<script>
+  const fragment = `
+precision highp float;
+uniform float time, size;
+uniform vec2 pointer;
+
+// Soft light preserves the source contour. Neutral gray leaves the art unchanged.
+void main(){
+  vec2 p=gl_FragCoord.xy*2./size-1.-pointer*.22;
+  float t=time*.8;
+  float wave=6.*p.y-3.*p.x+1.4*sin(4.*p.x+t)+.8*cos(5.*p.y-t);
+  float glint=pow(.5+.5*cos(wave+t*1.7),4.);
+  float light=.5+.46*glint+.14*sin(wave-t)-.12;
+  vec3 tint=vec3(light+.08,light,light-.09);
+  gl_FragColor=vec4(mix(vec3(.5),tint,smoothstep(0.,1.,time)),1.);
+}
+`
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)")
+  class ChromeMark extends HTMLElement {
+    private lifecycle?: AbortController
+    connectedCallback() {
+      this.lifecycle = new AbortController()
+      setupLogo(
+        this.querySelector("canvas")!,
+        this.closest("summary")!,
+        this.lifecycle.signal
+      )
+    }
+    disconnectedCallback() {
+      this.lifecycle?.abort()
+    }
+  }
+  if (!customElements.get("chrome-mark"))
+    customElements.define("chrome-mark", ChromeMark)
+  function setupLogo(
+    canvas: HTMLCanvasElement,
+    row: HTMLElement,
+    signal: AbortSignal
+  ) {
+    const context = canvas.getContext("webgl", {
+      alpha: false,
+      antialias: false,
+    })
+    let frame = 0,
+      events: AbortController | undefined
+    function start(gl: WebGLRenderingContext) {
+      const program = gl.createProgram()!
+      function attach(type: number, source: string) {
+        const shader = gl.createShader(type)!
+        gl.shaderSource(shader, source)
+        gl.compileShader(shader)
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS))
+          throw Error(
+            gl.getShaderInfoLog(shader) ?? "Shader compilation failed"
+          )
+        gl.attachShader(program, shader)
+      }
+      attach(
+        gl.VERTEX_SHADER,
+        "attribute vec2 pos;void main(){gl_Position=vec4(pos,0.,1.);}"
+      )
+      attach(gl.FRAGMENT_SHADER, fragment)
+      gl.linkProgram(program)
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS))
+        throw Error(gl.getProgramInfoLog(program) ?? "Shader linking failed")
+      gl.useProgram(program)
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
+      gl.bufferData(
+        gl.ARRAY_BUFFER,
+        new Float32Array([-1, -1, 3, -1, -1, 3]),
+        gl.STATIC_DRAW
+      )
+      const pos = gl.getAttribLocation(program, "pos")
+      gl.enableVertexAttribArray(pos)
+      gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0)
+      const uniform = (name: string) => gl.getUniformLocation(program, name)
+      const time = uniform("time"),
+        pointer = uniform("pointer"),
+        size = uniform("size")
+      events = new AbortController()
+      const options = { signal: events.signal }
+      let x = 0,
+        y = 0,
+        tx = 0,
+        ty = 0,
+        last: number | undefined,
+        elapsed = 0
+      function render(now: number) {
+        const dt =
+          last === undefined
+            ? 0
+            : Math.max(0, Math.min(0.05, (now - last) / 1000))
+        last = Math.max(last ?? now, now)
+        const ease = 1 - Math.exp(-8 * dt)
+        x += (tx - x) * ease
+        y += (ty - y) * ease
+        if (!reduced.matches) elapsed += dt
+        gl.uniform1f(time, reduced.matches ? 0 : elapsed)
+        gl.uniform2f(pointer, x, y)
+        gl.drawArrays(gl.TRIANGLES, 0, 3)
+        if (!reduced.matches) frame = requestAnimationFrame(render)
+      }
+      function resize() {
+        cancelAnimationFrame(frame)
+        canvas.hidden = reduced.matches || !visible
+        if (gl.isContextLost() || canvas.hidden) return
+        const n = Math.max(1, Math.round(canvas.clientWidth * devicePixelRatio))
+        canvas.width = canvas.height = n
+        gl.viewport(0, 0, n, n)
+        gl.uniform1f(size, n)
+        last = undefined
+        render(performance.now())
+      }
+      function track(e: PointerEvent) {
+        const rect = row.getBoundingClientRect()
+        tx = (2 * (e.clientX - rect.left)) / rect.width - 1
+        ty = 1 - (2 * (e.clientY - rect.top)) / rect.height
+      }
+      for (const type of [
+        "pointerenter",
+        "pointerdown",
+        "pointermove",
+      ] as const)
+        row.addEventListener(type, track, options)
+      for (const type of ["pointerleave", "pointercancel"])
+        row.addEventListener(
+          type,
+          () => {
+            tx = ty = 0
+          },
+          options
+        )
+      let visible = false
+      const observer = new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting
+        resize()
+      })
+      observer.observe(canvas.parentElement!)
+      options.signal.addEventListener("abort", () => observer.disconnect())
+      window.addEventListener("resize", resize, options)
+      reduced.addEventListener("change", resize, options)
+      resize()
+      canvas.dataset.ready = "true"
+    }
+    function initialize() {
+      try {
+        if (context) start(context)
+      } catch (error) {
+        canvas.hidden = true
+        console.warn(error)
+      }
+    }
+    canvas.addEventListener(
+      "webglcontextlost",
+      (event) => {
+        event.preventDefault()
+        cancelAnimationFrame(frame)
+        events?.abort()
+        delete canvas.dataset.ready
+      },
+      { signal }
+    )
+    canvas.addEventListener("webglcontextrestored", initialize, { signal })
+    signal.addEventListener("abort", () => {
+      cancelAnimationFrame(frame)
+      events?.abort()
+    })
+    initialize()
+  }
+</script>

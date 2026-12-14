@@ -8,6 +8,7 @@
   --portfolio-font-caption: 0.875rem;
   --portfolio-font-meta: 0.8125rem;
 
+  font-family: divenire, sans-serif;
   font-size: var(--portfolio-font-body);
 }
 
@@ -58,4 +59,20 @@
 ::-moz-selection {
   color: #000;
   background: #fff;
+}
+
+.portfolio-card {
+  font:
+    400 16px/1.25 -apple-system,
+    BlinkMacSystemFont,
+    "Helvetica Neue",
+    sans-serif;
+  border-radius: 22px;
+  background: linear-gradient(155deg, #29292d, #222225 55%, #202023);
+  box-shadow:
+    inset 1px 1px 1px #ffffff24,
+    inset -1px -1px 1px #0007,
+    -5px -5px 12px #ffffff0c,
+    6px 7px 14px #0008,
+    1px 2px 3px #0005;
 }

@@ -129,7 +129,7 @@ const workExamples = [
         const panelId = `work-example-${index + 1}`
 
         return (
-          <div class="work-table__item" role="listitem">
+          <div class="work-table__item portfolio-card" role="listitem">
             <button
               class="work-table__trigger"
               type="button"
@@ -354,13 +354,14 @@ const workExamples = [
     --motion-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     --motion-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
     display: block;
-    min-width: 38rem;
+    min-width: 0;
   }
 
   .work-table {
     width: 100%;
-    font-weight: 200;
-    letter-spacing: -0.025em;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
   }
 
   .work-table__header,
@@ -376,68 +377,48 @@ const workExamples = [
   }
 
   .work-table__header {
-    padding: 0.25rem 0 0.5rem;
-    border-bottom: 1px solid rgb(55 65 81);
-    color: rgb(156 163 175);
-    font-weight: 300;
+    padding: 0 20px;
+    color: #b5b5bb;
     letter-spacing: 0.1em;
     text-transform: uppercase;
   }
 
-  .work-table__item {
-    border-bottom: 1px solid rgb(31 41 55);
-    transition: opacity 180ms ease;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .work-table:has(.work-table__trigger:hover):not(:has(:focus-visible))
-      .work-table__item:not(:has(.work-table__trigger:hover)) {
-      opacity: 0.3;
-    }
-  }
-
   .work-table__trigger {
     appearance: none;
-    padding: 0.75rem 0;
-    border: 0;
-    color: inherit;
-    background: transparent;
+    padding: 20px;
+    border-radius: inherit;
+    color: white;
     cursor: pointer;
     font: inherit;
+    touch-action: manipulation;
   }
 
-  .work-table__trigger:hover,
+  .work-table__trigger:active {
+    background: #ffffff09;
+  }
+
   .work-table__trigger:focus-visible,
-  .work-table__trigger[aria-expanded="true"] {
-    color: #fff;
+  .work-table__links a:focus-visible {
+    outline: 2px solid #ff935e;
   }
 
-  .work-table__trigger:focus-visible {
-    outline: 2px solid rgb(96 165 250);
-    outline-offset: -2px;
-  }
-
-  .work-table__year {
-    color: rgb(209 213 219);
-  }
-
-  .work-table__company {
-    white-space: nowrap;
-  }
-
-  .work-table__trigger:is(:hover, :focus-visible, [aria-expanded="true"])
-    .work-table__year {
-    color: inherit;
+  .work-table__trigger :is(.work-table__year, .work-table__company) {
+    color: #b5b5bb;
+    font-size: 14px;
   }
 
   .work-table__title {
-    text-decoration: none;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.4px;
+    overflow-wrap: anywhere;
   }
 
   .work-table__icon {
     position: relative;
-    width: 0.75rem;
-    height: 0.75rem;
+    width: 16px;
+    height: 16px;
+    color: #b5b5bb;
   }
 
   .work-table__icon::before,
@@ -446,8 +427,8 @@ const workExamples = [
     position: absolute;
     top: 50%;
     left: 50%;
-    width: 0.65rem;
-    height: 1px;
+    width: 16px;
+    height: 2px;
     background: currentColor;
     transform: translate(-50%, -50%);
     transition:
@@ -470,8 +451,7 @@ const workExamples = [
   }
 
   .work-table__panel {
-    padding: 0.5rem 0 1rem
-      calc(var(--year-column) + var(--company-column) + (var(--column-gap) * 2));
+    padding: 0 20px 16px;
   }
 
   .work-table__panel[hidden] {
@@ -500,6 +480,7 @@ const workExamples = [
   }
 
   .work-table__media {
+    border-radius: 12px;
     display: block;
     width: 100%;
     height: auto;
@@ -571,7 +552,7 @@ const workExamples = [
   figcaption p {
     max-width: 34rem;
     margin: 0;
-    font-size: var(--portfolio-font-caption);
+    font-size: 15px;
   }
 
   .work-table__links {
@@ -581,18 +562,12 @@ const workExamples = [
   }
 
   .work-table__links a {
-    color: rgb(96 165 250);
-    white-space: nowrap;
+    color: #ff9966;
+    font-size: 15px;
+    overflow-wrap: anywhere;
   }
 
   @media (max-width: 47.99rem) {
-    work-examples {
-      --column-gap: 0.75rem;
-      --year-column: 2.75rem;
-      --company-column: 5.5rem;
-      min-width: 0;
-    }
-
     .work-table__header {
       display: none;
     }
@@ -601,7 +576,7 @@ const workExamples = [
       grid-template-columns: auto minmax(0, 1fr) 1rem;
       grid-template-areas: "title title icon" "year company icon";
       min-height: 44px;
-      gap: 0.125rem 0.75rem;
+      gap: 4px 12px;
       padding-block: 1rem;
     }
 
@@ -609,10 +584,7 @@ const workExamples = [
       grid-area: title;
     }
 
-    .work-table__year,
-    .work-table__company {
-      color: rgb(156 163 175);
-    }
+
 
     .work-table__year {
       grid-area: year;
@@ -632,9 +604,7 @@ const workExamples = [
       min-height: 44px;
     }
 
-    .work-table__panel {
-      padding-left: 0;
-    }
+
   }
 
   @media (prefers-reduced-motion: reduce) {
