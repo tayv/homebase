@@ -12,14 +12,14 @@ import "../styles/global.css"
     <meta charset="utf-8" />
     <link rel="icon" href="/favicon.ico?v=black-circle" sizes="16x16 32x32 48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="stylesheet" href="https://use.typekit.net/xze5sjk.css" />
+    <link rel="preload" href="/fonts/xyz_1-VF.woff2" as="font" type="font/woff2" crossorigin />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content="#000000" />
     <title>Taylor Vanderhelm</title>
     <ClientRouter />
   </head>
-  <body class="isolate bg-black font-['divenire-mono','sans-serif'] text-white">
+  <body class="isolate bg-black text-white">
     <CamoBackdrop />
     <PortfolioIntro />
     <main
@@ -29,7 +29,7 @@ import "../styles/global.css"
       class="px-5 sm:px-6"
     >
       <div
-        class="mx-auto flex w-full max-w-3xl flex-col gap-10 py-12 font-mono text-sm font-light md:gap-14 md:pt-20 md:pb-16 md:text-base"
+        class="mx-auto flex w-full max-w-3xl flex-col gap-10 py-12 text-sm font-light md:gap-14 md:pt-20 md:pb-16 md:text-base"
       >
         <header class="portfolio-header mx-auto flex w-fit max-w-full flex-col gap-3 text-center">
           <h1 class="portfolio-name">Taylor Vanderhelm</h1>
@@ -45,7 +45,7 @@ import "../styles/global.css"
         <div class="portfolio-content flex flex-col gap-8 md:gap-10">
           <section aria-labelledby="currently-heading">
             <h2 id="currently-heading" class="mb-4 text-sm font-semibold tracking-widest text-gray-100 uppercase">Currently</h2>
-            <ul class="experience-list grid gap-1.5 text-sm leading-relaxed font-thin text-pretty text-gray-200">
+            <ul class="experience-list grid gap-1.5 text-sm leading-relaxed text-pretty text-gray-200">
               <li>
                 <span aria-hidden="true">–</span>
                 <span>
@@ -59,7 +59,7 @@ import "../styles/global.css"
           </section>
           <section aria-labelledby="previous-heading">
             <h2 id="previous-heading" class="mb-4 text-sm font-semibold tracking-widest text-gray-100 uppercase">Previous</h2>
-            <ul class="experience-list grid gap-1.5 text-sm leading-relaxed font-thin text-pretty text-gray-200">
+            <ul class="experience-list grid gap-1.5 text-sm leading-relaxed text-pretty text-gray-200">
               <li>
                 <span aria-hidden="true">–</span>
                 <span>
