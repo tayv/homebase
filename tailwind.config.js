@@ -5,7 +5,7 @@ export default {
     extend: {
       fontFamily: {
         recursive: ["Recursive", "sans-serif"],
-        mono: ["divenire-mono", "monospace"],
+        sans: ["xyz_1", "system-ui", "sans-serif"],
       },
       backgroundImage: {
         scanlines:

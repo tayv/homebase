@@ -3,7 +3,6 @@ import { ClientRouter } from "astro:transitions"
 import CamoBackdrop from "../components/CamoBackdrop.astro"
 import Experience from "../components/Experience.astro"
 import MidjourneyGallery from "../components/MidjourneyGallery.astro"
-import PortfolioIntro from "../components/PortfolioIntro.astro"
 import WorkExamples from "../components/WorkExamples.astro"
 import "../styles/global.css"
 ---
@@ -17,16 +16,15 @@ import "../styles/global.css"
       sizes="16x16 32x32 48x48"
     />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="stylesheet" href="https://use.typekit.net/xze5sjk.css" />
+    <link rel="preload" href="/fonts/xyz_1-VF.woff2" as="font" type="font/woff2" crossorigin />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#202023" />
+    <meta name="theme-color" content="#000000" />
     <title>Taylor Vanderhelm</title>
     <ClientRouter />
   </head>
-  <body class="portfolio-page isolate bg-[#202023] text-white">
+  <body class="portfolio-page isolate bg-black text-white">
     <CamoBackdrop />
-    <PortfolioIntro />
     <main
       id="portfolio"
       aria-label="Taylor Vanderhelm portfolio"
@@ -50,13 +48,13 @@ import "../styles/global.css"
           </nav>
         </header>
         <div class="portfolio-content flex flex-col gap-10 md:gap-12">
-          <Experience />
           <section aria-labelledby="work-heading">
-            <h2 id="work-heading" class="portfolio-label mb-5 pl-3 text-[#c4c4ca]">
+            <h2 id="work-heading" class="portfolio-label mb-5 text-[#c4c4ca]">
               Work Examples
             </h2>
             <WorkExamples />
           </section>
+          <Experience />
           <MidjourneyGallery />
         </div>
       </div>
@@ -71,18 +69,13 @@ import "../styles/global.css"
         }
         .portfolio-header nav a {
           color: #cccbd1;
-          padding: 6px 14px;
-          background: #ffffff08;
-          border: 1px solid #ffffff14;
-          border-radius: 999px;
+          text-decoration: underline;
+          text-underline-offset: 4px;
+          text-decoration-color: #ffffff66;
         }
         .portfolio-header nav a:hover {
           color: white;
-          background: #ffffff14;
-        }
-        :global(.portfolio-page camo-backdrop) {
-          opacity: 0.14;
-          mix-blend-mode: screen;
+          text-decoration-color: currentColor;
         }
       </style>
     </main>

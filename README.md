@@ -1,5 +1,16 @@
 # [Astro](https://astro.build) GitHub Pages Template
 
+## Local development
+
+Use **Node.js 24** and **pnpm 11.28.13**. Run these commands from the project root.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+Open [localhost:4321](http://localhost:4321) or the URL printed by Astro.
+
 ## 🤖 Automatic Deployment to GitHub Pages
 
 This minimal Astro project template comes with a [GitHub Action](https://github.com/features/actions) that automatically deploys your site to [GitHub Pages](https://pages.github.com/).
@@ -27,16 +38,16 @@ Any static assets, like images, can be placed in the `public/` directory.
 
 ## 🧞 Commands
 
-All commands are run from the root of the project, from a terminal:
+Run these commands from the project root.
 
-| Command                | Action                                           |
-| :--------------------- | :----------------------------------------------- |
-| `npm install`          | Installs dependencies                            |
-| `npm run dev`          | Starts local dev server at `localhost:3000`      |
-| `npm run build`        | Build your production site to `./dist/`          |
-| `npm run preview`      | Preview your build locally, before deploying     |
-| `npm run astro ...`    | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro --help` | Get help using the Astro CLI                     |
+| Command                          | Action                                          |
+| :------------------------------- | :---------------------------------------------- |
+| `pnpm install --frozen-lockfile` | Install the versions recorded in `pnpm-lock.yaml` |
+| `pnpm dev`                       | Start the local development server              |
+| `pnpm check`                     | Check Astro and TypeScript files                |
+| `pnpm build`                     | Build the production site in `dist/`             |
+| `pnpm preview`                   | Preview the production build locally            |
+| `pnpm astro --help`              | Show Astro CLI commands and options             |
 
 ## 👀 Want to learn more?
 

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="240" height="240">
+<defs>
+<linearGradient id="metal" x1="0" y1="0" x2=".15" y2="1">
+<stop stop-color="#8740ff"/><stop offset=".24" stop-color="#ffeaff"/><stop offset=".49" stop-color="#db79fa"/><stop offset=".5" stop-color="#7621b8"/><stop offset=".8" stop-color="#f7acf4"/><stop offset="1" stop-color="#854aff"/>
+</linearGradient>
+<linearGradient id="face" x2="0" y2="1"><stop stop-color="#ffbd31"/><stop offset="1" stop-color="#fff"/></linearGradient>
+<pattern id="lines" width="100" height="6" patternUnits="userSpaceOnUse"><rect width="100" height="5" fill="white"/><rect y="5" width="100" height="1" fill="#ccc"/></pattern>
+<mask id="screen"><rect width="100" height="100" fill="url(#lines)"/></mask>
+</defs>
+<g fill="url(#metal)" mask="url(#screen)"><path d="M45 7Q50 4 55 7L85 24Q90 27 90 33V68Q90 73 85 76L55 93Q50 96 45 93L15 76Q10 73 10 68V33Q10 27 15 24Z"/>
+<path fill="#ff8115" d="M50 23L73 36V64L50 77L27 64V36Z"/>
+<path fill="#ffbd31" d="M50 23L73 36L50 49L27 36Z"/>
+<path fill="#b36aff" d="M50 77V49L73 36V64Z"/>
+<path stroke="#fff" stroke-width="2" fill="none" d="M17 30L45 46M50 88V56Q50 50 55 47L83 31"/>
+<path fill="#080808" d="M57 62a4 8 10 1 0 8 0a4 8 10 1 0-8 0M75 51a4 8 10 1 0 8 0a4 8 10 1 0-8 0"/><path fill="#fff" transform="translate(51 50) scale(0.7)" d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10"/></g>
+</svg>

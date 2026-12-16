@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="240" height="240">
+<defs>
+<linearGradient id="metal" x1="0" y1="0" x2=".15" y2="1">
+<stop stop-color="#8f1036"/><stop offset=".24" stop-color="#ffdbe8"/><stop offset=".49" stop-color="#d82c58"/><stop offset=".5" stop-color="#800525"/><stop offset=".8" stop-color="#f06588"/><stop offset="1" stop-color="#b60c39"/>
+</linearGradient>
+<linearGradient id="face" x2="0" y2="1"><stop stop-color="#aaa"/><stop offset="1" stop-color="#fff"/></linearGradient>
+<pattern id="lines" width="100" height="6" patternUnits="userSpaceOnUse"><rect width="100" height="5" fill="white"/><rect y="5" width="100" height="1" fill="#ccc"/></pattern>
+<mask id="screen"><rect width="100" height="100" fill="url(#lines)"/></mask>
+</defs>
+<g fill="url(#metal)" mask="url(#screen)"><path d="M26 73L47 32Q50 26 56 26H97L76 67Q73 73 67 73Z"/>
+<path fill="#830e32" d="M26 73L43 40Q42 67 70 73Z"/>
+<g fill="#fafafa" stroke="#111" stroke-width="2" paint-order="stroke"><path d="M18 40Q20 34 26 34H78Q76 40 70 40ZM4 52Q6 46 12 46H64Q62 52 56 52Z"/></g><path fill="#fff" transform="translate(83 27) scale(0.7)" d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10"/></g>
+</svg>

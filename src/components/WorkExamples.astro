@@ -129,11 +129,11 @@ const workExamples = [
         const panelId = `work-example-${index + 1}`
 
         return (
-          <div class="work-table__item portfolio-card" role="listitem">
+          <div class="work-table__item" role="listitem">
             <button
               class="work-table__trigger"
               type="button"
-              aria-expanded="false"
+              aria-expanded={index === 0 ? "true" : "false"}
               aria-controls={panelId}
             >
               <span class="work-table__year portfolio-meta">{example.year}</span>
@@ -142,11 +142,18 @@ const workExamples = [
               <span class="work-table__icon" aria-hidden="true" />
             </button>
 
-            <div class="work-table__panel" id={panelId} hidden>
+            <div
+              class="work-table__panel"
+              id={panelId}
+              data-state={index === 0 ? "open" : "closed"}
+              hidden={index !== 0}
+            >
               <figure>
                 {example.video ? (
                   <video
                     class="work-table__media"
+                    width={example.imageWidth}
+                    height={example.imageHeight}
                     src={example.video}
                     poster={example.image ?? example.videoPoster}
                     aria-label={example.videoLabel}
@@ -225,6 +232,11 @@ const workExamples = [
   class WorkExamples extends HTMLElement {
     private actionId = 0
 
+    private playVideo(panel: HTMLElement) {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+      panel.querySelector<HTMLVideoElement>("video")?.play().catch(() => {})
+    }
+
     private openPanel(panel: HTMLElement, actionId: number) {
       panel.removeAttribute("hidden")
       panel.dataset.state = "closed"
@@ -233,12 +245,7 @@ const workExamples = [
         if (actionId === this.actionId && panel.dataset.state === "closed") {
           panel.dataset.state = "open"
 
-          if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-            panel
-              .querySelector<HTMLVideoElement>("video")
-              ?.play()
-              .catch(() => {})
-          }
+          this.playVideo(panel)
         }
       })
     }
@@ -296,6 +303,11 @@ const workExamples = [
         if (video.error) showFallback()
         else video.addEventListener("error", showFallback, { once: true })
       })
+
+      const initialPanel = this.querySelector<HTMLElement>(
+        '.work-table__panel[data-state="open"]:not([hidden])'
+      )
+      if (initialPanel) this.playVideo(initialPanel)
 
       const triggers = this.querySelectorAll<HTMLButtonElement>(
         ".work-table__trigger"
@@ -361,7 +373,11 @@ const workExamples = [
     width: 100%;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
+    border-bottom: 1px solid #ffffff26;
+  }
+
+  .work-table__item {
+    border-top: 1px solid #ffffff26;
   }
 
   .work-table__header,
@@ -377,7 +393,7 @@ const workExamples = [
   }
 
   .work-table__header {
-    padding: 0 20px;
+    padding-bottom: 10px;
     color: #b5b5bb;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -385,8 +401,7 @@ const workExamples = [
 
   .work-table__trigger {
     appearance: none;
-    padding: 20px;
-    border-radius: inherit;
+    padding: 16px 0;
     color: white;
     cursor: pointer;
     font: inherit;
@@ -451,7 +466,7 @@ const workExamples = [
   }
 
   .work-table__panel {
-    padding: 0 20px 16px;
+    padding-bottom: 22px;
   }
 
   .work-table__panel[hidden] {
@@ -480,7 +495,6 @@ const workExamples = [
   }
 
   .work-table__media {
-    border-radius: 12px;
     display: block;
     width: 100%;
     height: auto;
