@@ -7,7 +7,7 @@ import WorkExamples from "../components/WorkExamples.astro"
 import "../styles/global.css"
 ---
 
-<html lang="en">
+<html lang="en" class="motion-safe:scroll-smooth">
   <head>
     <meta charset="utf-8" />
     <link
@@ -25,6 +25,42 @@ import "../styles/global.css"
   </head>
   <body class="portfolio-page isolate bg-black text-white">
     <CamoBackdrop />
+    <header class="portfolio-header relative isolate grid min-h-svh place-items-center overflow-hidden px-5 py-24 text-center">
+      <img
+        src="/background.png"
+        alt=""
+        width="2160"
+        height="1440"
+        fetchpriority="high"
+        class="absolute inset-0 -z-20 h-full w-full object-cover"
+      />
+      <div class="absolute inset-0 -z-10 bg-black/25 backdrop-blur-sm"></div>
+      <div class="flex flex-col items-center gap-3">
+        <h1 class="portfolio-name drop-shadow-lg">Taylor Vanderhelm</h1>
+        <div class="grid max-w-[21rem] gap-2 text-sm leading-5 font-light tracking-widest">
+          <p>
+            <em>DESIGNER noun(1)</em> &nbsp;◦&nbsp; A PERSON WHO DEVISES OR EXECUTES
+            DESIGNS, ESPECIALLY ONE WHO CREATES FORMS, STRUCTURES, AND PATTERNS, AS
+            FOR WORKS OF ART OR MACHINES.
+          </p>
+          <p>
+            <em>DESIGNER noun(2)</em> &nbsp;◦&nbsp; A SCHEMER, INTRIGUER, OR PLOTTER.
+          </p>
+        </div>
+        <nav
+          aria-label="Social profiles"
+          class="portfolio-meta flex flex-wrap justify-center gap-x-3 gap-y-2 tracking-wider uppercase sm:gap-x-4 sm:tracking-widest"
+        >
+          <a href="https://linkedin.com/in/taylorvanderhelm">LinkedIn</a>
+          <a href="https://github.com/tayv">GitHub</a>
+        </nav>
+      </div>
+      <a data-astro-reload href="#portfolio" aria-label="View work examples" class="absolute bottom-8 grid size-12 place-items-center">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="m6 6 6 6 6-6M6 12l6 6 6-6" />
+        </svg>
+      </a>
+    </header>
     <main
       id="portfolio"
       aria-label="Taylor Vanderhelm portfolio"
@@ -32,21 +68,6 @@ import "../styles/global.css"
       class="px-5 sm:px-6"
     >
       <div class="mx-auto flex w-full max-w-3xl flex-col gap-10 py-12 font-normal md:gap-14 md:pt-20 md:pb-16">
-        <header class="portfolio-header mx-auto flex w-fit max-w-full flex-col gap-3 text-center">
-          <div>
-            <h1 class="portfolio-name">Taylor Vanderhelm</h1>
-            <p class="portfolio-tagline portfolio-label mt-2">
-              Full Stack Designer
-            </p>
-          </div>
-          <nav
-            aria-label="Social profiles"
-            class="portfolio-meta flex flex-wrap justify-center gap-x-3 gap-y-2 tracking-wider uppercase sm:gap-x-4 sm:tracking-widest"
-          >
-            <a href="https://linkedin.com/in/taylorvanderhelm">LinkedIn</a>
-            <a href="https://github.com/tayv">GitHub</a>
-          </nav>
-        </header>
         <div class="portfolio-content flex flex-col gap-10 md:gap-12">
           <section aria-labelledby="work-heading">
             <h2 id="work-heading" class="portfolio-label mb-5 text-[#c4c4ca]">
@@ -68,7 +89,7 @@ import "../styles/global.css"
           }
         }
         .portfolio-header nav a {
-          color: #cccbd1;
+          color: white;
           text-decoration: underline;
           text-underline-offset: 4px;
           text-decoration-color: #ffffff66;
