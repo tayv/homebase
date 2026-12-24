@@ -1,0 +1,44 @@
+<div class="hero-image absolute inset-0 -z-20 overflow-hidden bg-black" aria-hidden="true">
+  <img
+    src="/background.png"
+    alt=""
+    width="2160"
+    height="1440"
+    fetchpriority="high"
+    class="absolute inset-0 h-full w-full object-cover"
+  />
+  <script is:inline>
+    (() => {
+      const frame = document.currentScript.closest("header")
+      const image = frame.querySelector("img")
+      const motion = matchMedia("(prefers-reduced-motion: reduce)")
+      if (motion.matches || !frame.animate || !CSS.supports("clip-path", "polygon(0 0, 100% 0, 0 100%)")) return
+
+      // Keep the same contour as it
+      // expands so the small folds travel with the edge instead of flickering.
+      function contour(radius) {
+        const points = []
+        for (let i = 0; i < 120; i++) {
+          const a = i * Math.PI / 60
+          const r = radius * (1 + .063 * Math.sin(5*a + 1)
+            + .036 * Math.cos(9*a - 1) + .019 * Math.sin(18*a + 1)
+            + .009 * Math.cos(37*a))
+          const x = 88 + 100 * r * (Math.cos(a) - .16 * Math.sin(a))
+          const y = 50 + 90 * r * Math.sin(a)
+          points.push(x.toFixed(2) + "% " + y.toFixed(2) + "%")
+        }
+        return "polygon(" + points.join(",") + ")"
+      }
+
+      frame.style.visibility = "hidden"
+      image.decode().catch(() => {}).then(() => {
+        frame.style.removeProperty("visibility")
+        if (motion.matches || !frame.isConnected) return
+        frame.animate([
+          { clipPath: contour(0), transform: "scale(.82)" },
+          { clipPath: contour(1.48), transform: "scale(1)" }
+        ], { duration: 500, easing: "cubic-bezier(.38,.05,.45,1)" })
+      })
+    })()
+  </script>
+</div>

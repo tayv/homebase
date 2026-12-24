@@ -1,14 +1,18 @@
 ---
+import MidjourneyGallery from "./MidjourneyGallery.astro"
+
 const workExamples = [
   {
     year: "2026",
-    title: "Arceus Legal Brand + Platform + MCP",
+    title: "Arceus Legal",
     company: "Gero Labs",
     caption: [
-      "Created the brand and help build the Counsel OS platform. Currently own development of the MCP and marketplace connectors.",
+      "I created the Arceus identity and help build CounselOS. I lead development of its MCP server and marketplace connectors.",
     ],
     video: "/QuickLook_Arceus_2026.mp4",
+    playInView: true,
     videoLabel: "Arceus design overview",
+    videoPoster: "/arceus-film.jpg",
     image: "/arceus-cover.webp",
     imageAlt: "Arceus website designs showing the homepage, navigation, and CounselOS",
     imageWidth: 1920,
@@ -23,7 +27,7 @@ const workExamples = [
   },
   {
     year: "2026",
-    title: "Vector Brand + Platform",
+    title: "Vector",
     company: "Gero Labs",
     caption: [
       "Created the brand and marketing website. Designed and built platform components and prototyped new product features. Vector enabled founders to build, deploy, and host AI-generated apps, accept payments, track business performance, and manage customer relationships in one place.",
@@ -38,7 +42,7 @@ const workExamples = [
   },
   {
     year: "2025",
-    title: "AI Catalog for GitLab Duo Agent Platform",
+    title: "Duo AI catalog",
     company: "GitLab",
     caption: [
       "Lead designer for the GitLab Duo Agent Platform catalog. The catalog serves as an organization's control plane for building, sharing, and governing verifiable agents and workflows.",
@@ -56,7 +60,7 @@ const workExamples = [
   },
   {
     year: "2025",
-    title: "GitLab Duo context menu prototype",
+    title: "Duo context menu",
     company: "GitLab",
     caption: [
       "An interactive prototype built with Astro, React, Tailwind, and GitLab Pages. The goal was to streamline Duo context menu interactions within the IDE.",
@@ -78,7 +82,7 @@ const workExamples = [
   },
   {
     year: "2025",
-    title: "Rethinking GitLab Duo for the IDE",
+    title: "Duo for the IDE",
     company: "GitLab",
     caption: [
       "Design proposal exploring how GitLab Duo could become a more useful part of IDE workflows. At this time AI in the IDE was still new to the industry and interactions patterns were murky.",
@@ -96,7 +100,7 @@ const workExamples = [
   },
   {
     year: "2024",
-    title: "GitLab design explorations",
+    title: "Design explorations",
     company: "GitLab",
     caption: [
       "Examples of my thought process while working through early product and interaction explorations for GitLab",
@@ -112,18 +116,19 @@ const workExamples = [
       },
     ],
   },
+  {
+    year: "—",
+    company: "Assorted",
+    title: "Midjourney",
+    gallery: true,
+    caption: [],
+    links: [],
+  },
 ]
 ---
 
 <work-examples>
   <div class="work-table" role="list" aria-label="Work examples">
-    <div class="work-table__header portfolio-meta" aria-hidden="true">
-      <span>Year</span>
-      <span class="work-table__company">Company</span>
-      <span>Description</span>
-      <span aria-hidden="true"></span>
-    </div>
-
     {
       workExamples.map((example, index) => {
         const panelId = `work-example-${index + 1}`
@@ -136,9 +141,9 @@ const workExamples = [
               aria-expanded={index === 0 ? "true" : "false"}
               aria-controls={panelId}
             >
-              <span class="work-table__year portfolio-meta">{example.year}</span>
-              <span class="work-table__company portfolio-meta">{example.company}</span>
+              <span class="work-table__year">{example.year}</span>
               <span class="work-table__title">{example.title}</span>
+              <span class="work-table__company">{example.company}</span>
               <span class="work-table__icon" aria-hidden="true" />
             </button>
 
@@ -149,34 +154,39 @@ const workExamples = [
               hidden={index !== 0}
             >
               <figure>
-                {example.video ? (
-                  <video
-                    class="work-table__media"
-                    width={example.imageWidth}
-                    height={example.imageHeight}
-                    src={example.video}
-                    poster={example.image ?? example.videoPoster}
-                    aria-label={example.videoLabel}
-                    preload={example.image ? "none" : "metadata"}
-                    muted
-                    loop
-                    playsinline
-                    controls
-                  >
-                    {example.videoCaptions && (
-                      <track kind="captions" src={example.videoCaptions} srclang="en" label="English" default />
-                    )}
-                    {example.image && (
-                      <img
-                        class="work-table__media"
-                        src={example.image}
-                        alt={example.imageAlt}
-                        width={example.imageWidth}
-                        height={example.imageHeight}
-                        loading="lazy"
-                      />
-                    )}
-                  </video>
+                {example.gallery ? <MidjourneyGallery /> : example.video ? (
+                  <div class="work-table__film">
+                    <video
+                      class="work-table__media"
+                      width={example.imageWidth}
+                      height={example.imageHeight}
+                      src={example.video}
+                      data-play-in-view={example.playInView ? "" : undefined}
+                      poster={example.videoPoster ?? example.image}
+                      aria-label={example.videoLabel}
+                      preload={example.image ? "none" : "metadata"}
+                      muted
+                      playsinline
+                      controls
+                    >
+                      {example.videoCaptions && (
+                        <track kind="captions" src={example.videoCaptions} srclang="en" label="English" default />
+                      )}
+                      {example.image && (
+                        <img
+                          class="work-table__media"
+                          src={example.image}
+                          alt={example.imageAlt}
+                          width={example.imageWidth}
+                          height={example.imageHeight}
+                          loading="lazy"
+                        />
+                      )}
+                    </video>
+                    <button type="button" class="work-table__play" hidden aria-label={`Play ${example.title} film`}>
+                      <span aria-hidden="true">▶</span> Play film
+                    </button>
+                  </div>
                 ) : example.image ? (
                   <img
                     class="work-table__media"
@@ -195,7 +205,7 @@ const workExamples = [
                     <span>Image / video placeholder</span>
                   </div>
                 )}
-                <figcaption>
+                {!example.gallery && <figcaption>
                   <div class="work-table__caption">
                     {example.caption.map((paragraph) => (
                       <p>{paragraph}</p>
@@ -218,7 +228,7 @@ const workExamples = [
                       })}
                     </div>
                   )}
-                </figcaption>
+                </figcaption>}
               </figure>
             </div>
           </div>
@@ -231,10 +241,10 @@ const workExamples = [
 <script>
   class WorkExamples extends HTMLElement {
     private actionId = 0
+    private filmObserver?: IntersectionObserver
 
-    private playVideo(panel: HTMLElement) {
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
-      panel.querySelector<HTMLVideoElement>("video")?.play().catch(() => {})
+    disconnectedCallback() {
+      this.filmObserver?.disconnect()
     }
 
     private openPanel(panel: HTMLElement, actionId: number) {
@@ -244,8 +254,6 @@ const workExamples = [
       requestAnimationFrame(() => {
         if (actionId === this.actionId && panel.dataset.state === "closed") {
           panel.dataset.state = "open"
-
-          this.playVideo(panel)
         }
       })
     }
@@ -304,10 +312,42 @@ const workExamples = [
         else video.addEventListener("error", showFallback, { once: true })
       })
 
-      const initialPanel = this.querySelector<HTMLElement>(
-        '.work-table__panel[data-state="open"]:not([hidden])'
-      )
-      if (initialPanel) this.playVideo(initialPanel)
+      this.querySelectorAll<HTMLElement>(".work-table__film").forEach((film) => {
+        const video = film.querySelector("video")
+        const play = film.querySelector("button")
+        if (!video || !play || video.error) return
+
+        video.controls = false
+        play.hidden = false
+        const start = (manual: boolean) => {
+          play.hidden = true
+          video.controls = true
+          if (manual) video.focus()
+          video.play().catch(() => {
+            if (video.error || !video.paused) return
+            video.controls = false
+            play.hidden = false
+            if (manual) play.focus()
+          })
+        }
+        play.onclick = () => start(true)
+        video.onerror = () => { play.hidden = true }
+
+        if (video.hasAttribute("data-play-in-view") && "IntersectionObserver" in window) {
+          const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)")
+          this.filmObserver = new IntersectionObserver((entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) {
+                video.pause()
+              } else if (!reducedMotion.matches && film.closest('[data-state="open"]')) {
+                video.muted = true
+                start(false)
+              }
+            }
+          })
+          this.filmObserver.observe(video)
+        }
+      })
 
       const triggers = this.querySelectorAll<HTMLButtonElement>(
         ".work-table__trigger"
@@ -360,9 +400,7 @@ const workExamples = [
 
 <style>
   work-examples {
-    --column-gap: 1.5rem;
-    --year-column: 3.5rem;
-    --company-column: 6rem;
+    font-size: 1rem;
     --motion-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     --motion-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
     display: block;
@@ -373,36 +411,21 @@ const workExamples = [
     width: 100%;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    border-bottom: 1px solid #ffffff26;
+    border-bottom: 1px solid #ffffff36;
   }
 
   .work-table__item {
-    border-top: 1px solid #ffffff26;
+    border-top: 1px solid #ffffff36;
   }
 
-  .work-table__header,
   .work-table__trigger {
     display: grid;
-    grid-template-columns:
-      var(--year-column) var(--company-column) minmax(0, 1fr)
-      1rem;
-    column-gap: var(--column-gap);
+    grid-template-columns: 15% 1fr 23% 6%;
     align-items: center;
     width: 100%;
     text-align: left;
-  }
-
-  .work-table__header {
-    padding-bottom: 10px;
-    color: #b5b5bb;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-
-  .work-table__trigger {
-    appearance: none;
-    padding: 16px 0;
-    color: white;
+    padding: .875rem 0;
+    color: var(--ink);
     cursor: pointer;
     font: inherit;
     touch-action: manipulation;
@@ -414,26 +437,19 @@ const workExamples = [
 
   .work-table__trigger:focus-visible,
   .work-table__links a:focus-visible {
-    outline: 2px solid #ff935e;
+    outline: 2px solid var(--link);
   }
 
   .work-table__trigger :is(.work-table__year, .work-table__company) {
-    color: #b5b5bb;
-    font-size: 14px;
-  }
-
-  .work-table__title {
-    font-size: 17px;
-    font-weight: 600;
-    letter-spacing: -0.4px;
-    overflow-wrap: anywhere;
+    color: var(--muted);
   }
 
   .work-table__icon {
     position: relative;
-    width: 16px;
-    height: 16px;
-    color: #b5b5bb;
+    justify-self: end;
+    width: 11px;
+    height: 11px;
+    color: var(--muted);
   }
 
   .work-table__icon::before,
@@ -442,8 +458,8 @@ const workExamples = [
     position: absolute;
     top: 50%;
     left: 50%;
-    width: 16px;
-    height: 2px;
+    width: 11px;
+    height: 1px;
     background: currentColor;
     transform: translate(-50%, -50%);
     transition:
@@ -466,7 +482,7 @@ const workExamples = [
   }
 
   .work-table__panel {
-    padding-bottom: 22px;
+    padding-bottom: 26px;
   }
 
   .work-table__panel[hidden] {
@@ -523,8 +539,6 @@ const workExamples = [
       ),
       #232323;
     font-size: 0.65rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
   }
 
   .work-table__placeholder::after {
@@ -546,79 +560,65 @@ const workExamples = [
     background-color: #25232b;
   }
 
-  figcaption {
+  .work-table__film {
+    position: relative;
+  }
+
+  video.work-table__media {
+    aspect-ratio: 16 / 9;
+  }
+
+  .work-table__play:not([hidden]) {
+    position: absolute;
+    inset: 0;
+    padding: 14px 18px;
+    text-align: left;
     display: flex;
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 0.5rem;
-    padding-top: 0.65rem;
-    color: rgb(209 213 219);
-    font-size: var(--portfolio-font-meta);
-    line-height: 1.45;
-  }
-
-  .work-table__caption {
-    display: grid;
-    max-width: 34rem;
-    gap: 0.65rem;
-  }
-
-  figcaption p {
-    max-width: 34rem;
-    margin: 0;
-    font-size: 15px;
-  }
-
-  .work-table__links {
-    display: flex;
+    align-items: baseline;
     flex-wrap: wrap;
-    gap: 0.75rem;
+    align-content: flex-end;
+    color: white;
+    font-size: .9375rem;
+    text-shadow: 0 1px 4px black;
+    cursor: pointer;
+    outline-offset: -3px;
   }
+
+  .work-table__play span {
+    font-size: .6875rem;
+    margin-right: .375rem;
+  }
+
+  figcaption {
+    max-width: 56ch;
+    margin-top: .875rem;
+    color: var(--muted);
+    font-size: .9375rem;
+  }
+
+  .work-table__caption, .work-table__links {
+    display: flex;
+    gap: .5rem 1rem;
+  }
+
+  .work-table__caption { flex-direction: column; }
+  .work-table__links { flex-wrap: wrap; margin-top: .5rem; }
 
   .work-table__links a {
-    color: #ff9966;
-    font-size: 15px;
-    overflow-wrap: anywhere;
+    color: var(--ink);
+    text-decoration: underline 1px #ffffff80;
+    text-underline-offset: .16em;
   }
 
-  @media (max-width: 47.99rem) {
-    .work-table__header {
-      display: none;
-    }
+  .work-table__links a:hover { text-decoration-color: currentColor; }
 
-    .work-table__trigger {
-      grid-template-columns: auto minmax(0, 1fr) 1rem;
-      grid-template-areas: "title title icon" "year company icon";
-      min-height: 44px;
-      gap: 4px 12px;
-      padding-block: 1rem;
-    }
+  @media (max-width: 900px) {
+    work-examples { font-size: .9375rem; }
+  }
 
-    .work-table__title {
-      grid-area: title;
-    }
-
-
-
-    .work-table__year {
-      grid-area: year;
-    }
-
-    .work-table__company {
-      grid-area: company;
-    }
-
-    .work-table__icon {
-      grid-area: icon;
-    }
-
-    .work-table__links a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-    }
-
-
+  @media (max-width: 520px) {
+    .work-table__trigger { grid-template-columns: 20% 1fr 6%; }
+    .work-table__company { display: none; }
   }
 
   @media (prefers-reduced-motion: reduce) {

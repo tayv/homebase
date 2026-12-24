@@ -5,7 +5,7 @@ export default {
     extend: {
       fontFamily: {
         recursive: ["Recursive", "sans-serif"],
-        sans: ["xyz_1", "system-ui", "sans-serif"],
+        serif: ["EB Garamond", "Georgia", "serif"],
       },
       backgroundImage: {
         scanlines:

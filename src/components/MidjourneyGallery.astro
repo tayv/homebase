@@ -34,25 +34,103 @@ const images = imageOrder.map((image) => {
 })
 ---
 
-<section aria-labelledby="midjourney-heading">
-  <h2
-    id="midjourney-heading"
-    class="portfolio-label mb-6"
-  >
-    Midjourney
-  </h2>
-  <div class="grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-6 md:grid-cols-4">
-    {
-      images.map(({ src, alt, position }) => (
-        <img
-          class="aspect-[4/3] w-full min-w-0 object-cover grayscale transition-[filter] duration-300 ease-out hover:grayscale-0 motion-reduce:transition-none"
-          src={src}
-          alt={alt}
-          style={position ? `object-position: ${position}` : undefined}
-          loading="lazy"
-          decoding="async"
-        />
-      ))
+<midjourney-reel data-images={JSON.stringify(images)}>
+  <img src={images[0].src} alt={images[0].alt} loading="lazy" />
+  <button type="button">Play</button>
+</midjourney-reel>
+
+<style>
+  midjourney-reel {
+    display: block;
+    position: relative;
+    background: #090909;
+  }
+  img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+  }
+  button {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    min-width: 72px;
+    min-height: 44px;
+    background: #000c;
+    color: white;
+    border-radius: 24px;
+    cursor: pointer;
+  }
+</style>
+
+<script>
+  class MidjourneyReel extends HTMLElement {
+    private cleanup?: () => void
+
+    connectedCallback() {
+      const frames: { src: string; alt: string }[] = JSON.parse(this.dataset.images!)
+      const button = this.querySelector("button")!
+      let image = this.querySelector("img")!
+      const motion = matchMedia("(prefers-reduced-motion: reduce)")
+      let playing = !motion.matches
+      let visible = false
+      let index = 0
+      let timer: number | undefined
+      let generation = 0
+
+      function advance() {
+        const token = generation
+        index = (index + 1) % frames.length
+        const next = image.cloneNode(false) as HTMLImageElement
+        next.loading = "eager"
+        next.src = frames[index].src
+        next.alt = frames[index].alt
+        next.decode().then(() => {
+          if (token !== generation) return
+          image.replaceWith(next)
+          image = next
+        }).catch(() => {
+          // Keep the current image visible if a frame fails to load.
+        }).finally(() => {
+          if (token === generation) timer = window.setTimeout(advance, 400)
+        })
+      }
+
+      function update() {
+        generation++
+        clearTimeout(timer)
+        button.textContent = playing ? "Pause" : "Play"
+        if (playing && visible && !document.hidden) timer = window.setTimeout(advance, 400)
+      }
+
+      button.onclick = () => {
+        playing = !playing
+        update()
+      }
+      const observer = new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting
+        update()
+      })
+      observer.observe(this)
+      const preferenceChanged = () => {
+        playing = !motion.matches
+        update()
+      }
+      motion.addEventListener("change", preferenceChanged)
+      document.addEventListener("visibilitychange", update)
+      update()
+      this.cleanup = () => {
+        generation++
+        clearTimeout(timer)
+        observer.disconnect()
+        motion.removeEventListener("change", preferenceChanged)
+        document.removeEventListener("visibilitychange", update)
+      }
     }
-  </div>
-</section>
+
+    disconnectedCallback() {
+      this.cleanup?.()
+    }
+  }
+  customElements.define("midjourney-reel", MidjourneyReel)
+</script>
